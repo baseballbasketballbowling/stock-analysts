@@ -1,166 +1,167 @@
-21:43:22 [INFO] 開示銘柄一覧投稿: 2026-11-30
-21:43:22 [INFO] J-Quants: 上場銘柄情報を取得中...
-21:43:23 [INFO] J-Quants: 財務データを取得中 (2024-11-30 〜 2026-11-30)...
-21:43:24 [WARNING] fin_summary: バルク失敗(403 for url: https://api.jquants.com/v2/bulk/list?endpoint=%2Ffins%2Fsummary body: This API is not available on your subscription.  If you want more data, please check other plans:https://jpx-jquants.com/#dataset) → 逐次フェッチ
-21:43:24 [INFO]   fin_summary 逐次取得: 521 営業日
-21:45:46 [INFO]   fin_summary: 100/521
-21:48:14 [INFO]   fin_summary: 200/521
-21:50:38 [INFO]   fin_summary: 300/521
-21:53:06 [INFO]   fin_summary: 400/521
-21:54:38 [WARNING]   fin_summary 2026-09-09 00:00:00: HTTPError スキップ
-21:54:39 [WARNING]   fin_summary 2026-09-10 00:00:00: HTTPError スキップ
-21:54:40 [WARNING]   fin_summary 2026-09-11 00:00:00: HTTPError スキップ
-21:54:42 [WARNING]   fin_summary 2026-09-14 00:00:00: HTTPError スキップ
-21:54:43 [WARNING]   fin_summary 2026-09-15 00:00:00: HTTPError スキップ
-21:54:44 [WARNING]   fin_summary 2026-09-16 00:00:00: HTTPError スキップ
-21:54:46 [WARNING]   fin_summary 2026-09-17 00:00:00: HTTPError スキップ
-21:54:47 [WARNING]   fin_summary 2026-09-18 00:00:00: HTTPError スキップ
-21:54:48 [WARNING]   fin_summary 2026-09-21 00:00:00: HTTPError スキップ
-21:54:50 [WARNING]   fin_summary 2026-09-22 00:00:00: HTTPError スキップ
-21:54:51 [WARNING]   fin_summary 2026-09-23 00:00:00: HTTPError スキップ
-21:54:53 [WARNING]   fin_summary 2026-09-24 00:00:00: HTTPError スキップ
-21:54:54 [WARNING]   fin_summary 2026-09-25 00:00:00: HTTPError スキップ
-21:54:55 [WARNING]   fin_summary 2026-09-28 00:00:00: HTTPError スキップ
-21:54:57 [WARNING]   fin_summary 2026-09-29 00:00:00: HTTPError スキップ
-21:54:58 [WARNING]   fin_summary 2026-09-30 00:00:00: HTTPError スキップ
-21:54:59 [WARNING]   fin_summary 2026-10-01 00:00:00: HTTPError スキップ
-21:55:01 [WARNING]   fin_summary 2026-10-02 00:00:00: HTTPError スキップ
-21:55:02 [WARNING]   fin_summary 2026-10-05 00:00:00: HTTPError スキップ
-21:55:03 [WARNING]   fin_summary 2026-10-06 00:00:00: HTTPError スキップ
-21:55:05 [WARNING]   fin_summary 2026-10-07 00:00:00: HTTPError スキップ
-21:55:06 [WARNING]   fin_summary 2026-10-08 00:00:00: HTTPError スキップ
-21:55:08 [WARNING]   fin_summary 2026-10-09 00:00:00: HTTPError スキップ
-21:55:09 [WARNING]   fin_summary 2026-10-12 00:00:00: HTTPError スキップ
-21:55:10 [WARNING]   fin_summary 2026-10-13 00:00:00: HTTPError スキップ
-21:55:12 [WARNING]   fin_summary 2026-10-14 00:00:00: HTTPError スキップ
-21:55:13 [WARNING]   fin_summary 2026-10-15 00:00:00: HTTPError スキップ
-21:55:14 [WARNING]   fin_summary 2026-10-16 00:00:00: HTTPError スキップ
-21:55:16 [WARNING]   fin_summary 2026-10-19 00:00:00: HTTPError スキップ
-21:55:17 [WARNING]   fin_summary 2026-10-20 00:00:00: HTTPError スキップ
-21:55:18 [WARNING]   fin_summary 2026-10-21 00:00:00: HTTPError スキップ
-21:55:20 [WARNING]   fin_summary 2026-10-22 00:00:00: HTTPError スキップ
-21:55:21 [WARNING]   fin_summary 2026-10-23 00:00:00: HTTPError スキップ
-21:55:22 [WARNING]   fin_summary 2026-10-26 00:00:00: HTTPError スキップ
-21:55:24 [WARNING]   fin_summary 2026-10-27 00:00:00: HTTPError スキップ
-21:55:25 [WARNING]   fin_summary 2026-10-28 00:00:00: HTTPError スキップ
-21:55:26 [WARNING]   fin_summary 2026-10-29 00:00:00: HTTPError スキップ
-21:55:28 [INFO]   fin_summary: 500/521
-21:55:28 [WARNING]   fin_summary 2026-10-30 00:00:00: HTTPError スキップ
-21:55:29 [WARNING]   fin_summary 2026-11-02 00:00:00: HTTPError スキップ
-21:55:31 [WARNING]   fin_summary 2026-11-03 00:00:00: HTTPError スキップ
-21:55:32 [WARNING]   fin_summary 2026-11-04 00:00:00: HTTPError スキップ
-21:55:33 [WARNING]   fin_summary 2026-11-05 00:00:00: HTTPError スキップ
-21:55:35 [WARNING]   fin_summary 2026-11-06 00:00:00: HTTPError スキップ
-21:55:36 [WARNING]   fin_summary 2026-11-09 00:00:00: HTTPError スキップ
-21:55:37 [WARNING]   fin_summary 2026-11-10 00:00:00: HTTPError スキップ
-21:55:39 [WARNING]   fin_summary 2026-11-11 00:00:00: HTTPError スキップ
-21:55:40 [WARNING]   fin_summary 2026-11-12 00:00:00: HTTPError スキップ
-21:55:41 [WARNING]   fin_summary 2026-11-13 00:00:00: HTTPError スキップ
-21:55:43 [WARNING]   fin_summary 2026-11-16 00:00:00: HTTPError スキップ
-21:55:44 [WARNING]   fin_summary 2026-11-17 00:00:00: HTTPError スキップ
-21:55:45 [WARNING]   fin_summary 2026-11-18 00:00:00: HTTPError スキップ
-21:55:47 [WARNING]   fin_summary 2026-11-19 00:00:00: HTTPError スキップ
-21:55:48 [WARNING]   fin_summary 2026-11-20 00:00:00: HTTPError スキップ
-21:55:50 [WARNING]   fin_summary 2026-11-23 00:00:00: HTTPError スキップ
-21:55:51 [WARNING]   fin_summary 2026-11-24 00:00:00: HTTPError スキップ
-21:55:52 [WARNING]   fin_summary 2026-11-25 00:00:00: HTTPError スキップ
-21:55:54 [WARNING]   fin_summary 2026-11-26 00:00:00: HTTPError スキップ
-21:55:55 [WARNING]   fin_summary 2026-11-27 00:00:00: HTTPError スキップ
-21:55:56 [WARNING]   fin_summary 2026-11-30 00:00:00: HTTPError スキップ
-21:56:00 [INFO] J-Quants: 日足データを取得中 (2026-09-01 〜 2026-11-30)...
-21:56:01 [WARNING] eq_bars_daily: バルク失敗(403 for url: https://api.jquants.com/v2/bulk/list?endpoint=%2Fequities%2Fbars%2Fdaily body: This API is not available on your subscription.  If you want more data, please check other plans:https://jpx-jquants.com/#dataset) → 逐次フェッチ
-21:56:01 [INFO]   eq_bars_daily 逐次取得: 65 営業日
-21:56:22 [INFO]   eq_bars_daily 2026-09-08 00:00:00: 429 → 60s待機
-21:57:23 [INFO]   eq_bars_daily 2026-09-08 00:00:00: 429 → 120s待機
-21:59:27 [WARNING]   eq_bars_daily 2026-09-09 00:00:00: HTTPError スキップ
-21:59:28 [WARNING]   eq_bars_daily 2026-09-10 00:00:00: HTTPError スキップ
-21:59:30 [WARNING]   eq_bars_daily 2026-09-11 00:00:00: HTTPError スキップ
-21:59:31 [WARNING]   eq_bars_daily 2026-09-14 00:00:00: HTTPError スキップ
-21:59:33 [INFO]   eq_bars_daily 2026-09-15 00:00:00: 429 → 60s待機
-22:00:33 [WARNING]   eq_bars_daily 2026-09-15 00:00:00: HTTPError スキップ
-22:00:35 [INFO]   eq_bars_daily 2026-09-16 00:00:00: 429 → 60s待機
-22:01:35 [WARNING]   eq_bars_daily 2026-09-16 00:00:00: HTTPError スキップ
-22:01:36 [WARNING]   eq_bars_daily 2026-09-17 00:00:00: HTTPError スキップ
-22:01:38 [WARNING]   eq_bars_daily 2026-09-18 00:00:00: HTTPError スキップ
-22:01:39 [INFO]   eq_bars_daily 2026-09-21 00:00:00: 429 → 60s待機
-22:02:39 [WARNING]   eq_bars_daily 2026-09-21 00:00:00: HTTPError スキップ
-22:02:41 [WARNING]   eq_bars_daily 2026-09-22 00:00:00: HTTPError スキップ
-22:02:43 [INFO]   eq_bars_daily 2026-09-23 00:00:00: 429 → 60s待機
-22:03:43 [WARNING]   eq_bars_daily 2026-09-23 00:00:00: HTTPError スキップ
-22:03:44 [WARNING]   eq_bars_daily 2026-09-24 00:00:00: HTTPError スキップ
-22:03:45 [WARNING]   eq_bars_daily 2026-09-25 00:00:00: HTTPError スキップ
-22:03:47 [INFO]   eq_bars_daily 2026-09-28 00:00:00: 429 → 60s待機
-22:04:47 [WARNING]   eq_bars_daily 2026-09-28 00:00:00: HTTPError スキップ
-22:04:49 [WARNING]   eq_bars_daily 2026-09-29 00:00:00: HTTPError スキップ
-22:04:50 [WARNING]   eq_bars_daily 2026-09-30 00:00:00: HTTPError スキップ
-22:04:51 [WARNING]   eq_bars_daily 2026-10-01 00:00:00: HTTPError スキップ
-22:04:53 [INFO]   eq_bars_daily 2026-10-02 00:00:00: 429 → 60s待機
-22:05:53 [WARNING]   eq_bars_daily 2026-10-02 00:00:00: HTTPError スキップ
-22:05:55 [WARNING]   eq_bars_daily 2026-10-05 00:00:00: HTTPError スキップ
-22:05:56 [WARNING]   eq_bars_daily 2026-10-06 00:00:00: HTTPError スキップ
-22:05:57 [WARNING]   eq_bars_daily 2026-10-07 00:00:00: HTTPError スキップ
-22:05:59 [INFO]   eq_bars_daily 2026-10-08 00:00:00: 429 → 60s待機
-22:06:59 [WARNING]   eq_bars_daily 2026-10-08 00:00:00: HTTPError スキップ
-22:07:01 [WARNING]   eq_bars_daily 2026-10-09 00:00:00: HTTPError スキップ
-22:07:02 [WARNING]   eq_bars_daily 2026-10-12 00:00:00: HTTPError スキップ
-22:07:03 [WARNING]   eq_bars_daily 2026-10-13 00:00:00: HTTPError スキップ
-22:07:05 [WARNING]   eq_bars_daily 2026-10-14 00:00:00: HTTPError スキップ
-22:07:06 [INFO]   eq_bars_daily 2026-10-15 00:00:00: 429 → 60s待機
-22:08:07 [INFO]   eq_bars_daily 2026-10-15 00:00:00: 429 → 120s待機
-22:10:07 [WARNING]   eq_bars_daily 2026-10-15 00:00:00: HTTPError スキップ
-22:10:08 [WARNING]   eq_bars_daily 2026-10-16 00:00:00: HTTPError スキップ
-22:10:10 [WARNING]   eq_bars_daily 2026-10-19 00:00:00: HTTPError スキップ
-22:10:11 [WARNING]   eq_bars_daily 2026-10-20 00:00:00: HTTPError スキップ
-22:10:12 [WARNING]   eq_bars_daily 2026-10-21 00:00:00: HTTPError スキップ
-22:10:14 [INFO]   eq_bars_daily 2026-10-22 00:00:00: 429 → 60s待機
-22:11:15 [INFO]   eq_bars_daily 2026-10-22 00:00:00: 429 → 120s待機
-22:13:15 [WARNING]   eq_bars_daily 2026-10-22 00:00:00: HTTPError スキップ
-22:13:16 [WARNING]   eq_bars_daily 2026-10-23 00:00:00: HTTPError スキップ
-22:13:18 [WARNING]   eq_bars_daily 2026-10-26 00:00:00: HTTPError スキップ
-22:13:19 [WARNING]   eq_bars_daily 2026-10-27 00:00:00: HTTPError スキップ
-22:13:20 [WARNING]   eq_bars_daily 2026-10-28 00:00:00: HTTPError スキップ
-22:13:22 [INFO]   eq_bars_daily 2026-10-29 00:00:00: 429 → 60s待機
-22:14:23 [INFO]   eq_bars_daily 2026-10-29 00:00:00: 429 → 120s待機
-22:16:23 [WARNING]   eq_bars_daily 2026-10-29 00:00:00: HTTPError スキップ
-22:16:24 [WARNING]   eq_bars_daily 2026-10-30 00:00:00: HTTPError スキップ
-22:16:25 [WARNING]   eq_bars_daily 2026-11-02 00:00:00: HTTPError スキップ
-22:16:27 [WARNING]   eq_bars_daily 2026-11-03 00:00:00: HTTPError スキップ
-22:16:28 [WARNING]   eq_bars_daily 2026-11-04 00:00:00: HTTPError スキップ
-22:16:30 [INFO]   eq_bars_daily 2026-11-05 00:00:00: 429 → 60s待機
-22:17:30 [INFO]   eq_bars_daily 2026-11-05 00:00:00: 429 → 120s待機
-22:19:31 [WARNING]   eq_bars_daily 2026-11-05 00:00:00: HTTPError スキップ
-22:19:32 [WARNING]   eq_bars_daily 2026-11-06 00:00:00: HTTPError スキップ
-22:19:33 [WARNING]   eq_bars_daily 2026-11-09 00:00:00: HTTPError スキップ
-22:19:35 [WARNING]   eq_bars_daily 2026-11-10 00:00:00: HTTPError スキップ
-22:19:36 [WARNING]   eq_bars_daily 2026-11-11 00:00:00: HTTPError スキップ
-22:19:38 [INFO]   eq_bars_daily 2026-11-12 00:00:00: 429 → 60s待機
-22:20:38 [WARNING]   eq_bars_daily 2026-11-12 00:00:00: HTTPError スキップ
-22:20:40 [INFO]   eq_bars_daily 2026-11-13 00:00:00: 429 → 60s待機
-22:21:40 [WARNING]   eq_bars_daily 2026-11-13 00:00:00: HTTPError スキップ
-22:21:41 [WARNING]   eq_bars_daily 2026-11-16 00:00:00: HTTPError スキップ
-22:21:43 [WARNING]   eq_bars_daily 2026-11-17 00:00:00: HTTPError スキップ
-22:21:44 [INFO]   eq_bars_daily 2026-11-18 00:00:00: 429 → 60s待機
-22:22:44 [WARNING]   eq_bars_daily 2026-11-18 00:00:00: HTTPError スキップ
-22:22:46 [WARNING]   eq_bars_daily 2026-11-19 00:00:00: HTTPError スキップ
-22:22:47 [WARNING]   eq_bars_daily 2026-11-20 00:00:00: HTTPError スキップ
-22:22:49 [INFO]   eq_bars_daily 2026-11-23 00:00:00: 429 → 60s待機
-22:23:49 [WARNING]   eq_bars_daily 2026-11-23 00:00:00: HTTPError スキップ
-22:23:50 [WARNING]   eq_bars_daily 2026-11-24 00:00:00: HTTPError スキップ
-22:23:52 [WARNING]   eq_bars_daily 2026-11-25 00:00:00: HTTPError スキップ
-22:23:53 [WARNING]   eq_bars_daily 2026-11-26 00:00:00: HTTPError スキップ
-22:23:55 [INFO]   eq_bars_daily 2026-11-27 00:00:00: 429 → 60s待機
-22:24:55 [WARNING]   eq_bars_daily 2026-11-27 00:00:00: HTTPError スキップ
-22:24:56 [WARNING]   eq_bars_daily 2026-11-30 00:00:00: HTTPError スキップ
-22:24:58 [INFO]   黒字転換補正: 530 件
-22:24:58 [INFO]   決算成長率 >= 20%: 4580 件
-22:24:58 [INFO]   ROE >= 12%: 4580 → 832 件
-22:24:58 [INFO]   時価総額 300億〜3000億円: 0 件
-22:24:58 [INFO]   始値カラム: AdjustmentOpen
-22:25:00 [INFO]   最終候補: 0 件
-22:25:00 [INFO] 全開示: 0件 / 中大型: 0件 / ヒット: 0件
-22:25:01 [ERROR] Threads投稿失敗: 400 Client Error: Bad Request for url: https://graph.threads.net/v1.0/me?fields=id%2Cusername&access_token=THAAdmkQt7IrhBYlkwbFpYaGgwS0xQWGlvUDlETTRBR3p1SG83VUZAoTm4wbjg1NUY2bU9HU0NGeVNPazlxMWZAxeFp5dDZAaQWUzSlM2eEtwOEN3QXVFdXhpWWVza1VuZAFBWdnV4Yk5LN01tX2g5cldYSE9sSUlOVkJNQjVQYmlPRUFVTWZAwXzhrc2dWUHp6QlUZD
-22:25:01 [ERROR] レスポンス: {"error":{"message":"Error validating access token: Session has expired on Friday, 17-Jul-26 16:35:56 PDT. The current time is Monday, 30-Nov-26 14:25:01 PST.","type":"OAuthException","code":190,"error_subcode":0,"fbtrace_id":"A7_JpIZmqwFzuQLV1bYkf9A"}}
-【決算開示まとめ 11/30】
+06:13:05 [INFO] 開示銘柄一覧投稿: 2026-12-02
+06:13:05 [INFO] J-Quants: 上場銘柄情報を取得中...
+06:13:07 [INFO] J-Quants: 財務データを取得中 (2024-12-02 〜 2026-12-02)...
+06:13:08 [WARNING] fin_summary: バルク失敗(403 for url: https://api.jquants.com/v2/bulk/list?endpoint=%2Ffins%2Fsummary body: This API is not available on your subscription.  If you want more data, please check other plans:https://jpx-jquants.com/#dataset) → 逐次フェッチ
+06:13:08 [INFO]   fin_summary 逐次取得: 523 営業日
+06:15:36 [INFO]   fin_summary: 100/523
+06:18:10 [INFO]   fin_summary: 200/523
+06:20:40 [INFO]   fin_summary: 300/523
+06:23:14 [INFO]   fin_summary: 400/523
+06:24:51 [WARNING]   fin_summary 2026-09-10 00:00:00: HTTPError スキップ
+06:24:52 [WARNING]   fin_summary 2026-09-11 00:00:00: HTTPError スキップ
+06:24:53 [WARNING]   fin_summary 2026-09-14 00:00:00: HTTPError スキップ
+06:24:55 [WARNING]   fin_summary 2026-09-15 00:00:00: HTTPError スキップ
+06:24:56 [WARNING]   fin_summary 2026-09-16 00:00:00: HTTPError スキップ
+06:24:58 [WARNING]   fin_summary 2026-09-17 00:00:00: HTTPError スキップ
+06:24:59 [WARNING]   fin_summary 2026-09-18 00:00:00: HTTPError スキップ
+06:25:00 [WARNING]   fin_summary 2026-09-21 00:00:00: HTTPError スキップ
+06:25:02 [WARNING]   fin_summary 2026-09-22 00:00:00: HTTPError スキップ
+06:25:03 [WARNING]   fin_summary 2026-09-23 00:00:00: HTTPError スキップ
+06:25:05 [WARNING]   fin_summary 2026-09-24 00:00:00: HTTPError スキップ
+06:25:06 [WARNING]   fin_summary 2026-09-25 00:00:00: HTTPError スキップ
+06:25:08 [WARNING]   fin_summary 2026-09-28 00:00:00: HTTPError スキップ
+06:25:09 [WARNING]   fin_summary 2026-09-29 00:00:00: HTTPError スキップ
+06:25:10 [WARNING]   fin_summary 2026-09-30 00:00:00: HTTPError スキップ
+06:25:12 [WARNING]   fin_summary 2026-10-01 00:00:00: HTTPError スキップ
+06:25:13 [WARNING]   fin_summary 2026-10-02 00:00:00: HTTPError スキップ
+06:25:15 [WARNING]   fin_summary 2026-10-05 00:00:00: HTTPError スキップ
+06:25:16 [WARNING]   fin_summary 2026-10-06 00:00:00: HTTPError スキップ
+06:25:17 [WARNING]   fin_summary 2026-10-07 00:00:00: HTTPError スキップ
+06:25:19 [WARNING]   fin_summary 2026-10-08 00:00:00: HTTPError スキップ
+06:25:20 [WARNING]   fin_summary 2026-10-09 00:00:00: HTTPError スキップ
+06:25:22 [WARNING]   fin_summary 2026-10-12 00:00:00: HTTPError スキップ
+06:25:23 [WARNING]   fin_summary 2026-10-13 00:00:00: HTTPError スキップ
+06:25:24 [WARNING]   fin_summary 2026-10-14 00:00:00: HTTPError スキップ
+06:25:26 [WARNING]   fin_summary 2026-10-15 00:00:00: HTTPError スキップ
+06:25:27 [WARNING]   fin_summary 2026-10-16 00:00:00: HTTPError スキップ
+06:25:29 [WARNING]   fin_summary 2026-10-19 00:00:00: HTTPError スキップ
+06:25:30 [WARNING]   fin_summary 2026-10-20 00:00:00: HTTPError スキップ
+06:25:31 [WARNING]   fin_summary 2026-10-21 00:00:00: HTTPError スキップ
+06:25:33 [WARNING]   fin_summary 2026-10-22 00:00:00: HTTPError スキップ
+06:25:34 [WARNING]   fin_summary 2026-10-23 00:00:00: HTTPError スキップ
+06:25:36 [WARNING]   fin_summary 2026-10-26 00:00:00: HTTPError スキップ
+06:25:37 [WARNING]   fin_summary 2026-10-27 00:00:00: HTTPError スキップ
+06:25:38 [WARNING]   fin_summary 2026-10-28 00:00:00: HTTPError スキップ
+06:25:40 [WARNING]   fin_summary 2026-10-29 00:00:00: HTTPError スキップ
+06:25:41 [INFO]   fin_summary: 500/523
+06:25:41 [WARNING]   fin_summary 2026-10-30 00:00:00: HTTPError スキップ
+06:25:43 [WARNING]   fin_summary 2026-11-02 00:00:00: HTTPError スキップ
+06:25:44 [WARNING]   fin_summary 2026-11-03 00:00:00: HTTPError スキップ
+06:25:46 [WARNING]   fin_summary 2026-11-04 00:00:00: HTTPError スキップ
+06:25:47 [WARNING]   fin_summary 2026-11-05 00:00:00: HTTPError スキップ
+06:25:48 [WARNING]   fin_summary 2026-11-06 00:00:00: HTTPError スキップ
+06:25:50 [WARNING]   fin_summary 2026-11-09 00:00:00: HTTPError スキップ
+06:25:51 [WARNING]   fin_summary 2026-11-10 00:00:00: HTTPError スキップ
+06:25:53 [WARNING]   fin_summary 2026-11-11 00:00:00: HTTPError スキップ
+06:25:54 [WARNING]   fin_summary 2026-11-12 00:00:00: HTTPError スキップ
+06:25:55 [WARNING]   fin_summary 2026-11-13 00:00:00: HTTPError スキップ
+06:25:57 [WARNING]   fin_summary 2026-11-16 00:00:00: HTTPError スキップ
+06:25:58 [WARNING]   fin_summary 2026-11-17 00:00:00: HTTPError スキップ
+06:26:00 [WARNING]   fin_summary 2026-11-18 00:00:00: HTTPError スキップ
+06:26:01 [WARNING]   fin_summary 2026-11-19 00:00:00: HTTPError スキップ
+06:26:02 [WARNING]   fin_summary 2026-11-20 00:00:00: HTTPError スキップ
+06:26:04 [WARNING]   fin_summary 2026-11-23 00:00:00: HTTPError スキップ
+06:26:05 [WARNING]   fin_summary 2026-11-24 00:00:00: HTTPError スキップ
+06:26:07 [WARNING]   fin_summary 2026-11-25 00:00:00: HTTPError スキップ
+06:26:08 [WARNING]   fin_summary 2026-11-26 00:00:00: HTTPError スキップ
+06:26:09 [WARNING]   fin_summary 2026-11-27 00:00:00: HTTPError スキップ
+06:26:11 [WARNING]   fin_summary 2026-11-30 00:00:00: HTTPError スキップ
+06:26:12 [WARNING]   fin_summary 2026-12-01 00:00:00: HTTPError スキップ
+06:26:14 [WARNING]   fin_summary 2026-12-02 00:00:00: HTTPError スキップ
+06:26:18 [INFO] J-Quants: 日足データを取得中 (2026-09-03 〜 2026-12-02)...
+06:26:18 [WARNING] eq_bars_daily: バルク失敗(403 for url: https://api.jquants.com/v2/bulk/list?endpoint=%2Fequities%2Fbars%2Fdaily body: This API is not available on your subscription.  If you want more data, please check other plans:https://jpx-jquants.com/#dataset) → 逐次フェッチ
+06:26:18 [INFO]   eq_bars_daily 逐次取得: 65 営業日
+06:26:40 [INFO]   eq_bars_daily 2026-09-10 00:00:00: 429 → 60s待機
+06:27:40 [WARNING]   eq_bars_daily 2026-09-10 00:00:00: HTTPError スキップ
+06:27:41 [WARNING]   eq_bars_daily 2026-09-11 00:00:00: HTTPError スキップ
+06:27:43 [INFO]   eq_bars_daily 2026-09-14 00:00:00: 429 → 60s待機
+06:28:44 [WARNING]   eq_bars_daily 2026-09-14 00:00:00: HTTPError スキップ
+06:28:45 [WARNING]   eq_bars_daily 2026-09-15 00:00:00: HTTPError スキップ
+06:28:46 [WARNING]   eq_bars_daily 2026-09-16 00:00:00: HTTPError スキップ
+06:28:48 [INFO]   eq_bars_daily 2026-09-17 00:00:00: 429 → 60s待機
+06:29:49 [WARNING]   eq_bars_daily 2026-09-17 00:00:00: HTTPError スキップ
+06:29:50 [WARNING]   eq_bars_daily 2026-09-18 00:00:00: HTTPError スキップ
+06:29:51 [WARNING]   eq_bars_daily 2026-09-21 00:00:00: HTTPError スキップ
+06:29:53 [WARNING]   eq_bars_daily 2026-09-22 00:00:00: HTTPError スキップ
+06:29:55 [INFO]   eq_bars_daily 2026-09-23 00:00:00: 429 → 60s待機
+06:30:55 [WARNING]   eq_bars_daily 2026-09-23 00:00:00: HTTPError スキップ
+06:30:56 [WARNING]   eq_bars_daily 2026-09-24 00:00:00: HTTPError スキップ
+06:30:58 [WARNING]   eq_bars_daily 2026-09-25 00:00:00: HTTPError スキップ
+06:30:59 [WARNING]   eq_bars_daily 2026-09-28 00:00:00: HTTPError スキップ
+06:31:01 [WARNING]   eq_bars_daily 2026-09-29 00:00:00: HTTPError スキップ
+06:31:03 [INFO]   eq_bars_daily 2026-09-30 00:00:00: 429 → 60s待機
+06:32:03 [INFO]   eq_bars_daily 2026-09-30 00:00:00: 429 → 120s待機
+06:34:04 [WARNING]   eq_bars_daily 2026-09-30 00:00:00: HTTPError スキップ
+06:34:05 [WARNING]   eq_bars_daily 2026-10-01 00:00:00: HTTPError スキップ
+06:34:06 [WARNING]   eq_bars_daily 2026-10-02 00:00:00: HTTPError スキップ
+06:34:08 [WARNING]   eq_bars_daily 2026-10-05 00:00:00: HTTPError スキップ
+06:34:09 [WARNING]   eq_bars_daily 2026-10-06 00:00:00: HTTPError スキップ
+06:34:11 [INFO]   eq_bars_daily 2026-10-07 00:00:00: 429 → 60s待機
+06:35:12 [INFO]   eq_bars_daily 2026-10-07 00:00:00: 429 → 120s待機
+06:37:12 [WARNING]   eq_bars_daily 2026-10-07 00:00:00: HTTPError スキップ
+06:37:14 [WARNING]   eq_bars_daily 2026-10-08 00:00:00: HTTPError スキップ
+06:37:15 [WARNING]   eq_bars_daily 2026-10-09 00:00:00: HTTPError スキップ
+06:37:16 [WARNING]   eq_bars_daily 2026-10-12 00:00:00: HTTPError スキップ
+06:37:18 [WARNING]   eq_bars_daily 2026-10-13 00:00:00: HTTPError スキップ
+06:37:20 [INFO]   eq_bars_daily 2026-10-14 00:00:00: 429 → 60s待機
+06:38:21 [INFO]   eq_bars_daily 2026-10-14 00:00:00: 429 → 120s待機
+06:40:21 [WARNING]   eq_bars_daily 2026-10-14 00:00:00: HTTPError スキップ
+06:40:22 [WARNING]   eq_bars_daily 2026-10-15 00:00:00: HTTPError スキップ
+06:40:24 [WARNING]   eq_bars_daily 2026-10-16 00:00:00: HTTPError スキップ
+06:40:25 [WARNING]   eq_bars_daily 2026-10-19 00:00:00: HTTPError スキップ
+06:40:26 [WARNING]   eq_bars_daily 2026-10-20 00:00:00: HTTPError スキップ
+06:40:28 [INFO]   eq_bars_daily 2026-10-21 00:00:00: 429 → 60s待機
+06:41:29 [INFO]   eq_bars_daily 2026-10-21 00:00:00: 429 → 120s待機
+06:43:29 [WARNING]   eq_bars_daily 2026-10-21 00:00:00: HTTPError スキップ
+06:43:31 [WARNING]   eq_bars_daily 2026-10-22 00:00:00: HTTPError スキップ
+06:43:32 [WARNING]   eq_bars_daily 2026-10-23 00:00:00: HTTPError スキップ
+06:43:34 [WARNING]   eq_bars_daily 2026-10-26 00:00:00: HTTPError スキップ
+06:43:35 [WARNING]   eq_bars_daily 2026-10-27 00:00:00: HTTPError スキップ
+06:43:37 [INFO]   eq_bars_daily 2026-10-28 00:00:00: 429 → 60s待機
+06:44:37 [WARNING]   eq_bars_daily 2026-10-28 00:00:00: HTTPError スキップ
+06:44:39 [INFO]   eq_bars_daily 2026-10-29 00:00:00: 429 → 60s待機
+06:45:39 [WARNING]   eq_bars_daily 2026-10-29 00:00:00: HTTPError スキップ
+06:45:41 [WARNING]   eq_bars_daily 2026-10-30 00:00:00: HTTPError スキップ
+06:45:42 [WARNING]   eq_bars_daily 2026-11-02 00:00:00: HTTPError スキップ
+06:45:44 [INFO]   eq_bars_daily 2026-11-03 00:00:00: 429 → 60s待機
+06:46:44 [WARNING]   eq_bars_daily 2026-11-03 00:00:00: HTTPError スキップ
+06:46:46 [WARNING]   eq_bars_daily 2026-11-04 00:00:00: HTTPError スキップ
+06:46:47 [WARNING]   eq_bars_daily 2026-11-05 00:00:00: HTTPError スキップ
+06:46:49 [INFO]   eq_bars_daily 2026-11-06 00:00:00: 429 → 60s待機
+06:47:49 [WARNING]   eq_bars_daily 2026-11-06 00:00:00: HTTPError スキップ
+06:47:51 [WARNING]   eq_bars_daily 2026-11-09 00:00:00: HTTPError スキップ
+06:47:52 [WARNING]   eq_bars_daily 2026-11-10 00:00:00: HTTPError スキップ
+06:47:54 [WARNING]   eq_bars_daily 2026-11-11 00:00:00: HTTPError スキップ
+06:47:56 [INFO]   eq_bars_daily 2026-11-12 00:00:00: 429 → 60s待機
+06:48:56 [WARNING]   eq_bars_daily 2026-11-12 00:00:00: HTTPError スキップ
+06:48:57 [WARNING]   eq_bars_daily 2026-11-13 00:00:00: HTTPError スキップ
+06:48:59 [WARNING]   eq_bars_daily 2026-11-16 00:00:00: HTTPError スキップ
+06:49:00 [WARNING]   eq_bars_daily 2026-11-17 00:00:00: HTTPError スキップ
+06:49:01 [WARNING]   eq_bars_daily 2026-11-18 00:00:00: HTTPError スキップ
+06:49:03 [INFO]   eq_bars_daily 2026-11-19 00:00:00: 429 → 60s待機
+06:50:04 [INFO]   eq_bars_daily 2026-11-19 00:00:00: 429 → 120s待機
+06:52:04 [WARNING]   eq_bars_daily 2026-11-19 00:00:00: HTTPError スキップ
+06:52:06 [WARNING]   eq_bars_daily 2026-11-20 00:00:00: HTTPError スキップ
+06:52:07 [WARNING]   eq_bars_daily 2026-11-23 00:00:00: HTTPError スキップ
+06:52:09 [WARNING]   eq_bars_daily 2026-11-24 00:00:00: HTTPError スキップ
+06:52:10 [WARNING]   eq_bars_daily 2026-11-25 00:00:00: HTTPError スキップ
+06:52:12 [INFO]   eq_bars_daily 2026-11-26 00:00:00: 429 → 60s待機
+06:53:13 [INFO]   eq_bars_daily 2026-11-26 00:00:00: 429 → 120s待機
+06:55:13 [WARNING]   eq_bars_daily 2026-11-26 00:00:00: HTTPError スキップ
+06:55:14 [WARNING]   eq_bars_daily 2026-11-27 00:00:00: HTTPError スキップ
+06:55:16 [WARNING]   eq_bars_daily 2026-11-30 00:00:00: HTTPError スキップ
+06:55:17 [WARNING]   eq_bars_daily 2026-12-01 00:00:00: HTTPError スキップ
+06:55:19 [WARNING]   eq_bars_daily 2026-12-02 00:00:00: HTTPError スキップ
+06:55:20 [INFO]   黒字転換補正: 530 件
+06:55:20 [INFO]   決算成長率 >= 20%: 4584 件
+06:55:20 [INFO]   ROE >= 12%: 4584 → 833 件
+06:55:20 [INFO]   時価総額 300億〜3000億円: 0 件
+06:55:20 [INFO]   始値カラム: AdjustmentOpen
+06:55:23 [INFO]   最終候補: 0 件
+06:55:23 [INFO] 全開示: 0件 / 中大型: 0件 / ヒット: 0件
+06:55:23 [ERROR] Threads投稿失敗: 400 Client Error: Bad Request for url: https://graph.threads.net/v1.0/me?fields=id%2Cusername&access_token=THAAdmkQt7IrhBYlkwbFpYaGgwS0xQWGlvUDlETTRBR3p1SG83VUZAoTm4wbjg1NUY2bU9HU0NGeVNPazlxMWZAxeFp5dDZAaQWUzSlM2eEtwOEN3QXVFdXhpWWVza1VuZAFBWdnV4Yk5LN01tX2g5cldYSE9sSUlOVkJNQjVQYmlPRUFVTWZAwXzhrc2dWUHp6QlUZD
+06:55:23 [ERROR] レスポンス: {"error":{"message":"Error validating access token: Session has expired on Friday, 17-Jul-26 16:35:56 PDT. The current time is Tuesday, 01-Dec-26 22:55:23 PST.","type":"OAuthException","code":190,"error_subcode":0,"fbtrace_id":"A2D-cYhsfuhBu6ziRNZozP5"}}
+【決算開示まとめ 12/02】
 本日開示: 0件 / 中大型株: 0件
 条件クリア: 0件
 
