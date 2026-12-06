@@ -31,7 +31,9 @@ def main():
 
     # 4. 財務サマリ取得（1日分）
     try:
-        df2 = cli.get_fin_summary(date_yyyymmdd="20240101")
+        from datetime import date, timedelta
+        _test_date = (date.today() - timedelta(days=100)).strftime("%Y%m%d")
+        df2 = cli.get_fin_summary(date_yyyymmdd=_test_date)
         print(f"[OK] get_fin_summary(): {len(df2)} 件")
     except Exception as e:
         print(f"[FAIL] get_fin_summary(): {e}")
