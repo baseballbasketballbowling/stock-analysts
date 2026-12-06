@@ -1,879 +1,325 @@
-14:57:27 [INFO] Failed to extract font properties from /usr/share/fonts/truetype/noto/NotoColorEmoji.ttf: Non-scalable fonts are not supported
-14:57:27 [INFO] generated new fontManager
-14:57:27 [INFO] バックテスト期間: 2025-01-01 〜 2025-12-31
-14:57:27 [INFO] STEP1: クライアント初期化
-14:57:27 [INFO] STEP2: 上場銘柄取得
-14:57:27 [INFO] J-Quants: 上場銘柄情報を取得中...
-14:57:29 [INFO] 上場銘柄数: 4437
-14:57:29 [INFO] STEP3: 財務データ取得 (2024-01-01 〜 2025-12-31)
-14:57:29 [INFO] J-Quants: 財務データを取得中 (2024-01-01 〜 2025-12-31)...
-14:57:29 [INFO]   fin_summary バルク: 25 ファイル
-14:57:30 [INFO]     バルクCSV列名: ['DiscDate', 'DiscTime', 'Code', 'DiscNo', 'DocType', 'CurPerType', 'CurPerSt', 'CurPerEn', 'CurFYSt', 'CurFYEn', 'NxtFYSt', 'NxtFYEn', 'Sales', 'OP', 'OdP', 'NP', 'EPS', 'DEPS', 'TA', 'Eq', 'EqAR', 'BPS', 'CFO', 'CFI', 'CFF', 'CashEq', 'Div1Q', 'Div2Q', 'Div3Q', 'DivFY', 'DivAnn', 'DivUnit', 'DivTotalAnn', 'PayoutRatioAnn', 'FDiv1Q', 'FDiv2Q', 'FDiv3Q', 'FDivFY', 'FDivAnn', 'FDivUnit', 'FDivTotalAnn', 'FPayoutRatioAnn', 'NxFDiv1Q', 'NxFDiv2Q', 'NxFDiv3Q', 'NxFDivFY', 'NxFDivAnn', 'NxFDivUnit', 'NxFPayoutRatioAnn', 'FSales2Q', 'FOP2Q', 'FOdP2Q', 'FNP2Q', 'FEPS2Q', 'NxFSales2Q', 'NxFOP2Q', 'NxFOdP2Q', 'NxFNp2Q', 'NxFEPS2Q', 'FSales', 'FOP', 'FOdP', 'FNP', 'FEPS', 'NxFSales', 'NxFOP', 'NxFOdP', 'NxFNp', 'NxFEPS', 'MatChgSub', 'SigChgInC', 'ChgByASRev', 'ChgNoASRev', 'ChgAcEst', 'RetroRst', 'ShOutFY', 'TrShFY', 'AvgSh', 'NCSales', 'NCOP', 'NCOdP', 'NCNP', 'NCEPS', 'NCTA', 'NCEq', 'NCEqAR', 'NCBPS', 'FNCSales2Q', 'FNCOP2Q', 'FNCOdP2Q', 'FNCNP2Q', 'FNCEPS2Q', 'NxFNCSales2Q', 'NxFNCOP2Q', 'NxFNCOdP2Q', 'NxFNCNP2Q', 'NxFNCEPS2Q', 'FNCSales', 'FNCOP', 'FNCOdP', 'FNCNP', 'FNCEPS', 'NxFNCSales', 'NxFNCOP', 'NxFNCOdP', 'NxFNCNP', 'NxFNCEPS']
-14:57:30 [INFO]     1/25: fins/summary/historical/2024/fins_summary_202401.csv.gz (1174件)
-14:57:31 [INFO]     2/25: fins/summary/historical/2024/fins_summary_202402.csv.gz (3013件)
-14:57:32 [INFO]     3/25: fins/summary/historical/2024/fins_summary_202403.csv.gz (622件)
-14:57:34 [INFO]     4/25: fins/summary/historical/2024/fins_summary_202404.csv.gz (1211件)
-14:57:35 [INFO]     5/25: fins/summary/historical/2024/fins_summary_202405.csv.gz (3273件)
-14:57:36 [INFO]     6/25: fins/summary/historical/2024/fins_summary_202406.csv.gz (451件)
-14:57:37 [INFO]     7/25: fins/summary/historical/2024/fins_summary_202407.csv.gz (1220件)
-14:57:38 [INFO]     8/25: fins/summary/historical/2024/fins_summary_202408.csv.gz (2877件)
-14:57:39 [INFO]     9/25: fins/summary/historical/2024/fins_summary_202409.csv.gz (445件)
-14:57:40 [INFO]     10/25: fins/summary/historical/2024/fins_summary_202410.csv.gz (1323件)
-14:57:41 [INFO]     11/25: fins/summary/historical/2024/fins_summary_202411.csv.gz (3009件)
-14:57:42 [INFO]     12/25: fins/summary/historical/2024/fins_summary_202412.csv.gz (417件)
-14:57:43 [INFO]     13/25: fins/summary/historical/2025/fins_summary_202501.csv.gz (1176件)
-14:57:45 [INFO]     14/25: fins/summary/historical/2025/fins_summary_202502.csv.gz (3135件)
-14:57:46 [INFO]     15/25: fins/summary/historical/2025/fins_summary_202503.csv.gz (580件)
-14:57:47 [INFO]     16/25: fins/summary/historical/2025/fins_summary_202504.csv.gz (1119件)
-14:57:48 [INFO]     17/25: fins/summary/historical/2025/fins_summary_202505.csv.gz (3277件)
-14:57:49 [INFO]     18/25: fins/summary/historical/2025/fins_summary_202506.csv.gz (425件)
-14:57:50 [INFO]     19/25: fins/summary/historical/2025/fins_summary_202507.csv.gz (1246件)
-14:57:51 [INFO]     20/25: fins/summary/historical/2025/fins_summary_202508.csv.gz (2790件)
-14:57:52 [INFO]     21/25: fins/summary/historical/2025/fins_summary_202509.csv.gz (452件)
-14:57:53 [INFO]     22/25: fins/summary/historical/2025/fins_summary_202510.csv.gz (1372件)
-14:57:54 [INFO]     23/25: fins/summary/historical/2025/fins_summary_202511.csv.gz (2907件)
-14:57:55 [INFO]     24/25: fins/summary/historical/2025/fins_summary_202512.csv.gz (410件)
-14:57:56 [INFO]     25/25: fins/summary/historical/2026/fins_summary_202601.csv.gz (1097件)
-14:57:59 [INFO] 財務データ件数: 32235
-14:57:59 [INFO] STEP4: 日足データ取得 (2025-01-01 〜 2025-12-31)
-14:57:59 [INFO] J-Quants: 日足データを取得中 (2025-01-01 〜 2025-12-31)...
-14:58:00 [INFO]   eq_bars_daily バルク: 13 ファイル
-14:58:00 [INFO]     バルクCSV列名: ['Date', 'Code', 'O', 'H', 'L', 'C', 'UL', 'LL', 'Vo', 'Va', 'AdjFactor']
-14:58:00 [INFO]     1/13: equities/bars/daily/historical/2025/equities_bars_daily_202501.csv.gz (83868件)
-14:58:01 [INFO]     2/13: equities/bars/daily/historical/2025/equities_bars_daily_202502.csv.gz (79344件)
-14:58:03 [INFO]     3/13: equities/bars/daily/historical/2025/equities_bars_daily_202503.csv.gz (88102件)
-14:58:04 [INFO]     4/13: equities/bars/daily/historical/2025/equities_bars_daily_202504.csv.gz (92697件)
-14:58:05 [INFO]     5/13: equities/bars/daily/historical/2025/equities_bars_daily_202505.csv.gz (88239件)
-14:58:06 [INFO]     6/13: equities/bars/daily/historical/2025/equities_bars_daily_202506.csv.gz (92514件)
-14:58:07 [INFO]     7/13: equities/bars/daily/historical/2025/equities_bars_daily_202507.csv.gz (97092件)
-14:58:08 [INFO]     8/13: equities/bars/daily/historical/2025/equities_bars_daily_202508.csv.gz (88287件)
-14:58:09 [INFO]     9/13: equities/bars/daily/historical/2025/equities_bars_daily_202509.csv.gz (88184件)
-14:58:11 [INFO]     10/13: equities/bars/daily/historical/2025/equities_bars_daily_202510.csv.gz (97117件)
-14:58:12 [INFO]     11/13: equities/bars/daily/historical/2025/equities_bars_daily_202511.csv.gz (79574件)
-14:58:13 [INFO]     12/13: equities/bars/daily/historical/2025/equities_bars_daily_202512.csv.gz (97483件)
-14:58:14 [INFO]     13/13: equities/bars/daily/historical/2026/equities_bars_daily_202601.csv.gz (84260件)
-14:58:35 [INFO] 日足データ件数: 1072501
-14:58:35 [INFO] STEP5: スクリーニング
-14:58:35 [INFO]   黒字転換補正: 790 件
-14:58:35 [INFO]   決算成長率 >= 20%: 5935 件
-14:58:35 [INFO]   ROE >= 12%: 5935 → 1003 件
-14:58:35 [INFO]   Code形式 listed='13010', passed='137A0'
-14:58:35 [INFO]   ScaleCat値分布: {'-': 591, 'TOPIX Small 2': 129, 'TOPIX Small 1': 121, 'TOPIX Mid400': 96, None: 35, 'TOPIX Large70': 22, 'TOPIX Core30': 9}
-14:58:35 [INFO]   ScaleCat Mid400+Large70(['TOPIX Mid400', 'TOPIX Large70']): 1003 → 118 件
-14:58:36 [INFO]   始値カラム: AdjustmentOpen
-14:58:37 [INFO]   大幅GDフィルタ(gap>=-5%): 118 → 107 件
-14:58:42 [INFO]   RSI14: 106 件に付与
-14:58:42 [INFO]   最終候補: 107 件
-14:58:42 [INFO] 候補銘柄数: 107
-14:58:42 [INFO] STEP6: バックテスト
-14:58:43 [INFO] バックテスト開始: 107 候補 (entry_delay=0)
-14:58:43 [INFO] バックテスト完了: 107 トレード
-14:58:44 [INFO] トレード一覧を保存: /home/runner/work/stock-analysts/stock-analysts/results/backtest_summary.csv
-14:58:44 [INFO] 指標を保存: /home/runner/work/stock-analysts/stock-analysts/results/backtest_metrics.json
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:260: UserWarning: Glyph 12496 (\N{KATAKANA LETTER BA}) missing from font(s) DejaVu Sans.
-  plt.tight_layout()
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:260: UserWarning: Glyph 12483 (\N{KATAKANA LETTER SMALL TU}) missing from font(s) DejaVu Sans.
-  plt.tight_layout()
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:260: UserWarning: Glyph 12463 (\N{KATAKANA LETTER KU}) missing from font(s) DejaVu Sans.
-  plt.tight_layout()
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:260: UserWarning: Glyph 12486 (\N{KATAKANA LETTER TE}) missing from font(s) DejaVu Sans.
-  plt.tight_layout()
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:260: UserWarning: Glyph 12473 (\N{KATAKANA LETTER SU}) missing from font(s) DejaVu Sans.
-  plt.tight_layout()
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:260: UserWarning: Glyph 12488 (\N{KATAKANA LETTER TO}) missing from font(s) DejaVu Sans.
-  plt.tight_layout()
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:260: UserWarning: Glyph 32080 (\N{CJK UNIFIED IDEOGRAPH-7D50}) missing from font(s) DejaVu Sans.
-  plt.tight_layout()
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:260: UserWarning: Glyph 26524 (\N{CJK UNIFIED IDEOGRAPH-679C}) missing from font(s) DejaVu Sans.
-  plt.tight_layout()
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:262: UserWarning: Glyph 12496 (\N{KATAKANA LETTER BA}) missing from font(s) DejaVu Sans.
-  plt.savefig(out_path, dpi=150, bbox_inches="tight")
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:262: UserWarning: Glyph 12483 (\N{KATAKANA LETTER SMALL TU}) missing from font(s) DejaVu Sans.
-  plt.savefig(out_path, dpi=150, bbox_inches="tight")
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:262: UserWarning: Glyph 12463 (\N{KATAKANA LETTER KU}) missing from font(s) DejaVu Sans.
-  plt.savefig(out_path, dpi=150, bbox_inches="tight")
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:262: UserWarning: Glyph 12486 (\N{KATAKANA LETTER TE}) missing from font(s) DejaVu Sans.
-  plt.savefig(out_path, dpi=150, bbox_inches="tight")
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:262: UserWarning: Glyph 12473 (\N{KATAKANA LETTER SU}) missing from font(s) DejaVu Sans.
-  plt.savefig(out_path, dpi=150, bbox_inches="tight")
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:262: UserWarning: Glyph 12488 (\N{KATAKANA LETTER TO}) missing from font(s) DejaVu Sans.
-  plt.savefig(out_path, dpi=150, bbox_inches="tight")
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:262: UserWarning: Glyph 32080 (\N{CJK UNIFIED IDEOGRAPH-7D50}) missing from font(s) DejaVu Sans.
-  plt.savefig(out_path, dpi=150, bbox_inches="tight")
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:262: UserWarning: Glyph 26524 (\N{CJK UNIFIED IDEOGRAPH-679C}) missing from font(s) DejaVu Sans.
-  plt.savefig(out_path, dpi=150, bbox_inches="tight")
-14:58:44 [INFO] 資産曲線を保存: /home/runner/work/stock-analysts/stock-analysts/results/equity_curve.png
-14:58:44 [INFO] 完了。results/ フォルダに結果を保存しました。
-
-==================================================
-  バックテスト結果サマリー
-==================================================
-  総トレード数        :      107
-  勝率                :    51.4%
-  平均利益 (勝ち)     :    9.63%
-  平均損失 (負け)     :   -4.31%
-  プロフィットファクタ:     2.36
-  期待値              :    2.86%
-  総損益              :  3,054,971 円
-  総リターン          :    30.6%
-  最大ドローダウン    :    -2.7%
-  エグジット理由 (件数 / 勝率 / 平均損益 / 平均保有日数):
-    損切り  :  42件  勝率0.0%  平均-5.00%  保有7日
-    利確   :  23件  勝率100.0%  平均+15.00%  保有12日
-    期間切れ:  42件  勝率76.2%  平均+4.06%  保有29日
-  ギャップ詳細分析 (5段階):
-    ②GD(-5%~-1%):  23件  勝率60.9%  平均損益+3.63%  平均Gap-2.89%
-    ③フラット(±1%):  32件  勝率40.6%  平均損益+0.56%  平均Gap-0.09%
-    ④GU(+1%~+5%):  30件  勝率56.7%  平均損益+4.12%  平均Gap+2.48%
-    ⑤大幅GU(>+5%):  22件  勝率50.0%  平均損益+3.66%  平均Gap+8.90%
-  月別分析 (★=決算集中月):
-       1月:   2件  勝率100.0%  平均+15.00%
-    ★ 2月:  34件  勝率41.2%  平均+1.40%
-       4月:   7件  勝率100.0%  平均+11.77%
-    ★ 5月:  35件  勝率51.4%  平均+2.30%
-       7月:   3件  勝率33.3%  平均+0.11%
-    ★ 8月:  10件  勝率80.0%  平均+6.78%
-       9月:   1件  勝率0.0%  平均-5.00%
-      10月:   3件  勝率33.3%  平均-1.02%
-    ★11月:  12件  勝率33.3%  平均+0.40%
-  規模別分析 (TOPIX分類):
-    TOPIX Large70       :  21件  勝率61.9%  平均+4.15%
-    TOPIX Mid400        :  86件  勝率48.8%  平均+2.54%
-==================================================
-
+02:18:42 [INFO] Failed to extract font properties from /usr/share/fonts/truetype/noto/NotoColorEmoji.ttf: Non-scalable fonts are not supported
+02:18:42 [INFO] generated new fontManager
+02:18:42 [INFO] バックテスト期間: 2025-01-01 〜 2025-12-31
+02:18:42 [INFO] STEP1: クライアント初期化
+02:18:42 [INFO] STEP2: 上場銘柄取得
+02:18:42 [INFO] J-Quants: 上場銘柄情報を取得中...
+02:18:44 [INFO] 上場銘柄数: 4447
+02:18:44 [INFO] STEP3: 財務データ取得 (2024-01-01 〜 2025-12-31)
+02:18:44 [INFO] J-Quants: 財務データを取得中 (2024-01-01 〜 2025-12-31)...
+02:18:44 [INFO] fin_summary: 無料プランのためバルクを使用しません
+02:18:44 [INFO]   fin_summary: 無料プランのため 2026-09-10 より後の 0 営業日を除外
+02:18:44 [INFO]   fin_summary 逐次取得: 523 営業日
+02:18:45 [WARNING]   fin_summary 2024-01-01 00:00:00: HTTPError スキップ
+02:18:58 [WARNING]   fin_summary 2024-01-02 00:00:00: HTTPError スキップ
+02:19:11 [WARNING]   fin_summary 2024-01-03 00:00:00: HTTPError スキップ
+02:19:24 [WARNING]   fin_summary 2024-01-04 00:00:00: HTTPError スキップ
+02:19:37 [WARNING]   fin_summary 2024-01-05 00:00:00: HTTPError スキップ
+02:19:51 [WARNING]   fin_summary 2024-01-08 00:00:00: HTTPError スキップ
+02:20:04 [WARNING]   fin_summary 2024-01-09 00:00:00: HTTPError スキップ
+02:20:17 [WARNING]   fin_summary 2024-01-10 00:00:00: HTTPError スキップ
+02:20:30 [WARNING]   fin_summary 2024-01-11 00:00:00: HTTPError スキップ
+02:20:43 [WARNING]   fin_summary 2024-01-12 00:00:00: HTTPError スキップ
+02:20:57 [WARNING]   fin_summary 2024-01-15 00:00:00: HTTPError スキップ
+02:21:10 [WARNING]   fin_summary 2024-01-16 00:00:00: HTTPError スキップ
+02:21:23 [WARNING]   fin_summary 2024-01-17 00:00:00: HTTPError スキップ
+02:21:36 [WARNING]   fin_summary 2024-01-18 00:00:00: HTTPError スキップ
+02:21:50 [WARNING]   fin_summary 2024-01-19 00:00:00: HTTPError スキップ
+02:22:03 [WARNING]   fin_summary 2024-01-22 00:00:00: HTTPError スキップ
+02:22:16 [WARNING]   fin_summary 2024-01-23 00:00:00: HTTPError スキップ
+02:22:29 [WARNING]   fin_summary 2024-01-24 00:00:00: HTTPError スキップ
+02:22:42 [WARNING]   fin_summary 2024-01-25 00:00:00: HTTPError スキップ
+02:22:56 [WARNING]   fin_summary 2024-01-26 00:00:00: HTTPError スキップ
+02:23:09 [WARNING]   fin_summary 2024-01-29 00:00:00: HTTPError スキップ
+02:23:22 [WARNING]   fin_summary 2024-01-30 00:00:00: HTTPError スキップ
+02:23:35 [WARNING]   fin_summary 2024-01-31 00:00:00: HTTPError スキップ
+02:23:49 [WARNING]   fin_summary 2024-02-01 00:00:00: HTTPError スキップ
+02:24:02 [WARNING]   fin_summary 2024-02-02 00:00:00: HTTPError スキップ
+02:24:15 [WARNING]   fin_summary 2024-02-05 00:00:00: HTTPError スキップ
+02:24:28 [WARNING]   fin_summary 2024-02-06 00:00:00: HTTPError スキップ
+02:24:41 [WARNING]   fin_summary 2024-02-07 00:00:00: HTTPError スキップ
+02:24:55 [WARNING]   fin_summary 2024-02-08 00:00:00: HTTPError スキップ
+02:25:08 [WARNING]   fin_summary 2024-02-09 00:00:00: HTTPError スキップ
+02:25:21 [WARNING]   fin_summary 2024-02-12 00:00:00: HTTPError スキップ
+02:25:34 [WARNING]   fin_summary 2024-02-13 00:00:00: HTTPError スキップ
+02:25:48 [WARNING]   fin_summary 2024-02-14 00:00:00: HTTPError スキップ
+02:26:01 [WARNING]   fin_summary 2024-02-15 00:00:00: HTTPError スキップ
+02:26:14 [WARNING]   fin_summary 2024-02-16 00:00:00: HTTPError スキップ
+02:26:27 [WARNING]   fin_summary 2024-02-19 00:00:00: HTTPError スキップ
+02:26:40 [WARNING]   fin_summary 2024-02-20 00:00:00: HTTPError スキップ
+02:26:54 [WARNING]   fin_summary 2024-02-21 00:00:00: HTTPError スキップ
+02:27:07 [WARNING]   fin_summary 2024-02-22 00:00:00: HTTPError スキップ
+02:27:20 [WARNING]   fin_summary 2024-02-23 00:00:00: HTTPError スキップ
+02:27:33 [WARNING]   fin_summary 2024-02-26 00:00:00: HTTPError スキップ
+02:27:47 [WARNING]   fin_summary 2024-02-27 00:00:00: HTTPError スキップ
+02:28:00 [WARNING]   fin_summary 2024-02-28 00:00:00: HTTPError スキップ
+02:28:13 [WARNING]   fin_summary 2024-02-29 00:00:00: HTTPError スキップ
+02:28:26 [WARNING]   fin_summary 2024-03-01 00:00:00: HTTPError スキップ
+02:28:39 [WARNING]   fin_summary 2024-03-04 00:00:00: HTTPError スキップ
+02:28:53 [WARNING]   fin_summary 2024-03-05 00:00:00: HTTPError スキップ
+02:29:06 [WARNING]   fin_summary 2024-03-06 00:00:00: HTTPError スキップ
+02:29:19 [WARNING]   fin_summary 2024-03-07 00:00:00: HTTPError スキップ
+02:29:32 [WARNING]   fin_summary 2024-03-08 00:00:00: HTTPError スキップ
+02:29:45 [WARNING]   fin_summary 2024-03-11 00:00:00: HTTPError スキップ
+02:29:59 [WARNING]   fin_summary 2024-03-12 00:00:00: HTTPError スキップ
+02:30:12 [WARNING]   fin_summary 2024-03-13 00:00:00: HTTPError スキップ
+02:30:25 [WARNING]   fin_summary 2024-03-14 00:00:00: HTTPError スキップ
+02:30:38 [WARNING]   fin_summary 2024-03-15 00:00:00: HTTPError スキップ
+02:30:52 [WARNING]   fin_summary 2024-03-18 00:00:00: HTTPError スキップ
+02:31:05 [WARNING]   fin_summary 2024-03-19 00:00:00: HTTPError スキップ
+02:31:18 [WARNING]   fin_summary 2024-03-20 00:00:00: HTTPError スキップ
+02:31:31 [WARNING]   fin_summary 2024-03-21 00:00:00: HTTPError スキップ
+02:31:44 [WARNING]   fin_summary 2024-03-22 00:00:00: HTTPError スキップ
+02:31:58 [WARNING]   fin_summary 2024-03-25 00:00:00: HTTPError スキップ
+02:32:11 [WARNING]   fin_summary 2024-03-26 00:00:00: HTTPError スキップ
+02:32:24 [WARNING]   fin_summary 2024-03-27 00:00:00: HTTPError スキップ
+02:32:37 [WARNING]   fin_summary 2024-03-28 00:00:00: HTTPError スキップ
+02:32:51 [WARNING]   fin_summary 2024-03-29 00:00:00: HTTPError スキップ
+02:33:04 [WARNING]   fin_summary 2024-04-01 00:00:00: HTTPError スキップ
+02:33:17 [WARNING]   fin_summary 2024-04-02 00:00:00: HTTPError スキップ
+02:33:30 [WARNING]   fin_summary 2024-04-03 00:00:00: HTTPError スキップ
+02:33:43 [WARNING]   fin_summary 2024-04-04 00:00:00: HTTPError スキップ
+02:33:57 [WARNING]   fin_summary 2024-04-05 00:00:00: HTTPError スキップ
+02:34:10 [WARNING]   fin_summary 2024-04-08 00:00:00: HTTPError スキップ
+02:34:23 [WARNING]   fin_summary 2024-04-09 00:00:00: HTTPError スキップ
+02:34:36 [WARNING]   fin_summary 2024-04-10 00:00:00: HTTPError スキップ
+02:34:49 [WARNING]   fin_summary 2024-04-11 00:00:00: HTTPError スキップ
+02:35:03 [WARNING]   fin_summary 2024-04-12 00:00:00: HTTPError スキップ
+02:35:16 [WARNING]   fin_summary 2024-04-15 00:00:00: HTTPError スキップ
+02:35:29 [WARNING]   fin_summary 2024-04-16 00:00:00: HTTPError スキップ
+02:35:42 [WARNING]   fin_summary 2024-04-17 00:00:00: HTTPError スキップ
+02:35:56 [WARNING]   fin_summary 2024-04-18 00:00:00: HTTPError スキップ
+02:36:09 [WARNING]   fin_summary 2024-04-19 00:00:00: HTTPError スキップ
+02:36:22 [WARNING]   fin_summary 2024-04-22 00:00:00: HTTPError スキップ
+02:36:35 [WARNING]   fin_summary 2024-04-23 00:00:00: HTTPError スキップ
+02:36:48 [WARNING]   fin_summary 2024-04-24 00:00:00: HTTPError スキップ
+02:37:02 [WARNING]   fin_summary 2024-04-25 00:00:00: HTTPError スキップ
+02:37:15 [WARNING]   fin_summary 2024-04-26 00:00:00: HTTPError スキップ
+02:37:28 [INFO]   fin_summary 2024-04-29 00:00:00: 429 → 60s待機
+02:38:28 [INFO]   fin_summary 2024-04-29 00:00:00: 429 → 120s待機
+02:40:29 [INFO]   fin_summary 2024-04-29 00:00:00: 429 → 180s待機
+02:43:29 [WARNING]   fin_summary 2024-04-29 00:00:00: 429 全リトライ失敗 スキップ
+02:43:42 [WARNING]   fin_summary 2024-04-30 00:00:00: HTTPError スキップ
+02:43:55 [WARNING]   fin_summary 2024-05-01 00:00:00: HTTPError スキップ
+02:44:08 [WARNING]   fin_summary 2024-05-02 00:00:00: HTTPError スキップ
+02:44:22 [WARNING]   fin_summary 2024-05-03 00:00:00: HTTPError スキップ
+02:44:35 [WARNING]   fin_summary 2024-05-06 00:00:00: HTTPError スキップ
+02:44:48 [WARNING]   fin_summary 2024-05-07 00:00:00: HTTPError スキップ
+02:45:01 [WARNING]   fin_summary 2024-05-08 00:00:00: HTTPError スキップ
+02:45:14 [WARNING]   fin_summary 2024-05-09 00:00:00: HTTPError スキップ
+02:45:28 [WARNING]   fin_summary 2024-05-10 00:00:00: HTTPError スキップ
+02:45:41 [WARNING]   fin_summary 2024-05-13 00:00:00: HTTPError スキップ
+02:45:54 [WARNING]   fin_summary 2024-05-14 00:00:00: HTTPError スキップ
+02:46:07 [WARNING]   fin_summary 2024-05-15 00:00:00: HTTPError スキップ
+02:46:21 [WARNING]   fin_summary 2024-05-16 00:00:00: HTTPError スキップ
+02:46:34 [INFO]   fin_summary: 100/523
+02:46:34 [WARNING]   fin_summary 2024-05-17 00:00:00: HTTPError スキップ
+02:46:47 [WARNING]   fin_summary 2024-05-20 00:00:00: HTTPError スキップ
+02:47:00 [WARNING]   fin_summary 2024-05-21 00:00:00: HTTPError スキップ
+02:47:13 [WARNING]   fin_summary 2024-05-22 00:00:00: HTTPError スキップ
+02:47:27 [WARNING]   fin_summary 2024-05-23 00:00:00: HTTPError スキップ
+02:47:40 [WARNING]   fin_summary 2024-05-24 00:00:00: HTTPError スキップ
+02:47:53 [WARNING]   fin_summary 2024-05-27 00:00:00: HTTPError スキップ
+02:48:06 [WARNING]   fin_summary 2024-05-28 00:00:00: HTTPError スキップ
+02:48:20 [WARNING]   fin_summary 2024-05-29 00:00:00: HTTPError スキップ
+02:48:33 [WARNING]   fin_summary 2024-05-30 00:00:00: HTTPError スキップ
+02:48:46 [WARNING]   fin_summary 2024-05-31 00:00:00: HTTPError スキップ
+02:48:59 [WARNING]   fin_summary 2024-06-03 00:00:00: HTTPError スキップ
+02:49:12 [WARNING]   fin_summary 2024-06-04 00:00:00: HTTPError スキップ
+02:49:26 [WARNING]   fin_summary 2024-06-05 00:00:00: HTTPError スキップ
+02:49:39 [WARNING]   fin_summary 2024-06-06 00:00:00: HTTPError スキップ
+02:49:52 [WARNING]   fin_summary 2024-06-07 00:00:00: HTTPError スキップ
+02:50:05 [WARNING]   fin_summary 2024-06-10 00:00:00: HTTPError スキップ
+02:50:18 [WARNING]   fin_summary 2024-06-11 00:00:00: HTTPError スキップ
+02:50:32 [WARNING]   fin_summary 2024-06-12 00:00:00: HTTPError スキップ
+02:50:45 [WARNING]   fin_summary 2024-06-13 00:00:00: HTTPError スキップ
+02:50:58 [WARNING]   fin_summary 2024-06-14 00:00:00: HTTPError スキップ
+02:51:11 [WARNING]   fin_summary 2024-06-17 00:00:00: HTTPError スキップ
+02:51:25 [WARNING]   fin_summary 2024-06-18 00:00:00: HTTPError スキップ
+02:51:38 [WARNING]   fin_summary 2024-06-19 00:00:00: HTTPError スキップ
+02:51:51 [WARNING]   fin_summary 2024-06-20 00:00:00: HTTPError スキップ
+02:52:04 [WARNING]   fin_summary 2024-06-21 00:00:00: HTTPError スキップ
+02:52:17 [WARNING]   fin_summary 2024-06-24 00:00:00: HTTPError スキップ
+02:52:31 [WARNING]   fin_summary 2024-06-25 00:00:00: HTTPError スキップ
+02:52:44 [WARNING]   fin_summary 2024-06-26 00:00:00: HTTPError スキップ
+02:52:57 [WARNING]   fin_summary 2024-06-27 00:00:00: HTTPError スキップ
+02:53:10 [WARNING]   fin_summary 2024-06-28 00:00:00: HTTPError スキップ
+02:53:24 [WARNING]   fin_summary 2024-07-01 00:00:00: HTTPError スキップ
+02:53:37 [WARNING]   fin_summary 2024-07-02 00:00:00: HTTPError スキップ
+02:53:50 [WARNING]   fin_summary 2024-07-03 00:00:00: HTTPError スキップ
+02:54:03 [WARNING]   fin_summary 2024-07-04 00:00:00: HTTPError スキップ
+02:54:16 [WARNING]   fin_summary 2024-07-05 00:00:00: HTTPError スキップ
+02:54:30 [WARNING]   fin_summary 2024-07-08 00:00:00: HTTPError スキップ
+02:54:43 [WARNING]   fin_summary 2024-07-09 00:00:00: HTTPError スキップ
+02:54:56 [WARNING]   fin_summary 2024-07-10 00:00:00: HTTPError スキップ
+02:55:09 [WARNING]   fin_summary 2024-07-11 00:00:00: HTTPError スキップ
+02:55:23 [WARNING]   fin_summary 2024-07-12 00:00:00: HTTPError スキップ
+02:55:36 [WARNING]   fin_summary 2024-07-15 00:00:00: HTTPError スキップ
+02:55:49 [WARNING]   fin_summary 2024-07-16 00:00:00: HTTPError スキップ
+02:56:02 [WARNING]   fin_summary 2024-07-17 00:00:00: HTTPError スキップ
+02:56:15 [WARNING]   fin_summary 2024-07-18 00:00:00: HTTPError スキップ
+02:56:29 [WARNING]   fin_summary 2024-07-19 00:00:00: HTTPError スキップ
+02:56:42 [WARNING]   fin_summary 2024-07-22 00:00:00: HTTPError スキップ
+02:56:55 [WARNING]   fin_summary 2024-07-23 00:00:00: HTTPError スキップ
+02:57:08 [WARNING]   fin_summary 2024-07-24 00:00:00: HTTPError スキップ
+02:57:21 [WARNING]   fin_summary 2024-07-25 00:00:00: HTTPError スキップ
+02:57:35 [WARNING]   fin_summary 2024-07-26 00:00:00: HTTPError スキップ
+02:57:48 [WARNING]   fin_summary 2024-07-29 00:00:00: HTTPError スキップ
+02:58:01 [WARNING]   fin_summary 2024-07-30 00:00:00: HTTPError スキップ
+02:58:14 [WARNING]   fin_summary 2024-07-31 00:00:00: HTTPError スキップ
+02:58:28 [WARNING]   fin_summary 2024-08-01 00:00:00: HTTPError スキップ
+02:58:41 [WARNING]   fin_summary 2024-08-02 00:00:00: HTTPError スキップ
+02:58:54 [WARNING]   fin_summary 2024-08-05 00:00:00: HTTPError スキップ
+02:59:07 [WARNING]   fin_summary 2024-08-06 00:00:00: HTTPError スキップ
+02:59:20 [WARNING]   fin_summary 2024-08-07 00:00:00: HTTPError スキップ
+02:59:34 [WARNING]   fin_summary 2024-08-08 00:00:00: HTTPError スキップ
+02:59:47 [WARNING]   fin_summary 2024-08-09 00:00:00: HTTPError スキップ
+03:00:00 [WARNING]   fin_summary 2024-08-12 00:00:00: HTTPError スキップ
+03:00:13 [WARNING]   fin_summary 2024-08-13 00:00:00: HTTPError スキップ
+03:00:27 [WARNING]   fin_summary 2024-08-14 00:00:00: HTTPError スキップ
+03:00:40 [WARNING]   fin_summary 2024-08-15 00:00:00: HTTPError スキップ
+03:00:53 [WARNING]   fin_summary 2024-08-16 00:00:00: HTTPError スキップ
+03:01:06 [WARNING]   fin_summary 2024-08-19 00:00:00: HTTPError スキップ
+03:01:19 [WARNING]   fin_summary 2024-08-20 00:00:00: HTTPError スキップ
+03:01:33 [WARNING]   fin_summary 2024-08-21 00:00:00: HTTPError スキップ
+03:01:46 [WARNING]   fin_summary 2024-08-22 00:00:00: HTTPError スキップ
+03:01:59 [WARNING]   fin_summary 2024-08-23 00:00:00: HTTPError スキップ
+03:02:12 [WARNING]   fin_summary 2024-08-26 00:00:00: HTTPError スキップ
+03:02:25 [WARNING]   fin_summary 2024-08-27 00:00:00: HTTPError スキップ
+03:02:39 [WARNING]   fin_summary 2024-08-28 00:00:00: HTTPError スキップ
+03:02:52 [WARNING]   fin_summary 2024-08-29 00:00:00: HTTPError スキップ
+03:03:05 [WARNING]   fin_summary 2024-08-30 00:00:00: HTTPError スキップ
+03:03:18 [WARNING]   fin_summary 2024-09-02 00:00:00: HTTPError スキップ
+03:03:32 [WARNING]   fin_summary 2024-09-03 00:00:00: HTTPError スキップ
+03:03:45 [WARNING]   fin_summary 2024-09-04 00:00:00: HTTPError スキップ
+03:03:58 [WARNING]   fin_summary 2024-09-05 00:00:00: HTTPError スキップ
+03:04:11 [WARNING]   fin_summary 2024-09-06 00:00:00: HTTPError スキップ
+03:04:24 [WARNING]   fin_summary 2024-09-09 00:00:00: HTTPError スキップ
+03:04:38 [WARNING]   fin_summary 2024-09-10 00:00:00: HTTPError スキップ
+03:04:51 [WARNING]   fin_summary 2024-09-11 00:00:00: HTTPError スキップ
+03:05:04 [WARNING]   fin_summary 2024-09-12 00:00:00: HTTPError スキップ
+03:08:36 [INFO]   fin_summary: 200/523
+03:30:53 [INFO]   fin_summary: 300/523
+03:53:04 [INFO]   fin_summary: 400/523
+04:15:19 [INFO]   fin_summary: 500/523
+04:20:38 [ERROR]   fin_summary: 取得失敗 184/523 営業日
+04:20:40 [INFO] 財務データ件数: 20535
+04:20:40 [INFO] STEP4: 日足データ取得 (2025-01-01 〜 2025-12-31)
+04:20:40 [INFO] J-Quants: 日足データを取得中 (2025-01-01 〜 2025-12-31)...
+04:20:40 [INFO] eq_bars_daily: 無料プランのためバルクを使用しません
+04:20:40 [INFO]   eq_bars_daily: 無料プランのため 2026-09-10 より後の 0 営業日を除外
+04:20:40 [INFO]   eq_bars_daily 逐次取得: 261 営業日
+04:46:40 [INFO]   eq_bars_daily: 100/261
+05:13:15 [INFO]   eq_bars_daily: 200/261
+05:30:03 [INFO] 日足データ件数: 1072501
+05:30:03 [INFO] STEP5: スクリーニング
+05:30:03 [INFO]   黒字転換補正: 224 件
+05:30:03 [INFO]   決算成長率 >= 20%: 1600 件
+05:30:03 [INFO]   ROE >= 12%: 1600 → 225 件
+05:30:03 [INFO]   時価総額カバー率: 99%（222/225件）
+05:30:03 [INFO]   時価総額 300億〜3000億円: 0 件
+05:30:06 [INFO]   始値カラム: AdjustmentOpen
+05:30:11 [INFO]   RSI14: 0 件に付与
+05:30:11 [INFO]   最終候補: 0 件
+05:30:11 [WARNING] 候補銘柄が見つかりませんでした。
 ===== BACKTEST (上限なし: 大型株含む) =====
-14:58:45 [INFO] バックテスト期間: 2025-01-01 〜 2025-12-31
-14:58:45 [INFO] STEP1: クライアント初期化
-14:58:45 [INFO] STEP2: 上場銘柄取得
-14:58:45 [INFO] 上場銘柄情報をキャッシュから読み込み
-14:58:45 [INFO] 上場銘柄数: 4437
-14:58:45 [INFO] STEP3: 財務データ取得 (2024-01-01 〜 2025-12-31)
-14:58:45 [INFO] 財務データをキャッシュから読み込み
-14:58:46 [INFO] 財務データ件数: 32235
-14:58:46 [INFO] STEP4: 日足データ取得 (2025-01-01 〜 2025-12-31)
-14:58:46 [INFO] 日足データをキャッシュから読み込み
-14:58:51 [INFO] 日足データ件数: 1072501
-14:58:51 [INFO] STEP5: スクリーニング
-14:58:51 [INFO]   黒字転換補正: 790 件
-14:58:51 [INFO]   決算成長率 >= 20%: 5935 件
-14:58:51 [INFO]   ROE >= 12%: 5935 → 1003 件
-14:58:51 [INFO]   Code形式 listed='13010', passed='137A0'
-14:58:51 [INFO]   ScaleCat値分布: {'-': 591, 'TOPIX Small 2': 129, 'TOPIX Small 1': 121, 'TOPIX Mid400': 96, None: 35, 'TOPIX Large70': 22, 'TOPIX Core30': 9}
-14:58:51 [INFO]   ScaleCat Mid400+Large70+Core30(['TOPIX Mid400', 'TOPIX Large70', 'TOPIX Core30']): 1003 → 127 件
-14:58:54 [INFO]   始値カラム: AdjustmentOpen
-14:58:54 [INFO]   大幅GDフィルタ(gap>=-5%): 127 → 115 件
-14:59:00 [INFO]   RSI14: 114 件に付与
-14:59:00 [INFO]   最終候補: 115 件
-14:59:00 [INFO] 候補銘柄数: 115
-14:59:00 [INFO] STEP6: バックテスト
-14:59:01 [INFO] バックテスト開始: 115 候補 (entry_delay=0)
-14:59:02 [INFO] バックテスト完了: 115 トレード
-14:59:02 [INFO] トレード一覧を保存: /home/runner/work/stock-analysts/stock-analysts/results/backtest_summary.csv
-14:59:02 [INFO] 指標を保存: /home/runner/work/stock-analysts/stock-analysts/results/backtest_metrics.json
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:260: UserWarning: Glyph 12496 (\N{KATAKANA LETTER BA}) missing from font(s) DejaVu Sans.
-  plt.tight_layout()
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:260: UserWarning: Glyph 12483 (\N{KATAKANA LETTER SMALL TU}) missing from font(s) DejaVu Sans.
-  plt.tight_layout()
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:260: UserWarning: Glyph 12463 (\N{KATAKANA LETTER KU}) missing from font(s) DejaVu Sans.
-  plt.tight_layout()
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:260: UserWarning: Glyph 12486 (\N{KATAKANA LETTER TE}) missing from font(s) DejaVu Sans.
-  plt.tight_layout()
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:260: UserWarning: Glyph 12473 (\N{KATAKANA LETTER SU}) missing from font(s) DejaVu Sans.
-  plt.tight_layout()
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:260: UserWarning: Glyph 12488 (\N{KATAKANA LETTER TO}) missing from font(s) DejaVu Sans.
-  plt.tight_layout()
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:260: UserWarning: Glyph 32080 (\N{CJK UNIFIED IDEOGRAPH-7D50}) missing from font(s) DejaVu Sans.
-  plt.tight_layout()
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:260: UserWarning: Glyph 26524 (\N{CJK UNIFIED IDEOGRAPH-679C}) missing from font(s) DejaVu Sans.
-  plt.tight_layout()
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:262: UserWarning: Glyph 12496 (\N{KATAKANA LETTER BA}) missing from font(s) DejaVu Sans.
-  plt.savefig(out_path, dpi=150, bbox_inches="tight")
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:262: UserWarning: Glyph 12483 (\N{KATAKANA LETTER SMALL TU}) missing from font(s) DejaVu Sans.
-  plt.savefig(out_path, dpi=150, bbox_inches="tight")
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:262: UserWarning: Glyph 12463 (\N{KATAKANA LETTER KU}) missing from font(s) DejaVu Sans.
-  plt.savefig(out_path, dpi=150, bbox_inches="tight")
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:262: UserWarning: Glyph 12486 (\N{KATAKANA LETTER TE}) missing from font(s) DejaVu Sans.
-  plt.savefig(out_path, dpi=150, bbox_inches="tight")
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:262: UserWarning: Glyph 12473 (\N{KATAKANA LETTER SU}) missing from font(s) DejaVu Sans.
-  plt.savefig(out_path, dpi=150, bbox_inches="tight")
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:262: UserWarning: Glyph 12488 (\N{KATAKANA LETTER TO}) missing from font(s) DejaVu Sans.
-  plt.savefig(out_path, dpi=150, bbox_inches="tight")
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:262: UserWarning: Glyph 32080 (\N{CJK UNIFIED IDEOGRAPH-7D50}) missing from font(s) DejaVu Sans.
-  plt.savefig(out_path, dpi=150, bbox_inches="tight")
-/home/runner/work/stock-analysts/stock-analysts/src/backtest/metrics.py:262: UserWarning: Glyph 26524 (\N{CJK UNIFIED IDEOGRAPH-679C}) missing from font(s) DejaVu Sans.
-  plt.savefig(out_path, dpi=150, bbox_inches="tight")
-14:59:02 [INFO] 資産曲線を保存: /home/runner/work/stock-analysts/stock-analysts/results/equity_curve.png
-14:59:02 [INFO] 完了。results/ フォルダに結果を保存しました。
-
-==================================================
-  バックテスト結果サマリー
-==================================================
-  総トレード数        :      115
-  勝率                :    50.4%
-  平均利益 (勝ち)     :    9.73%
-  平均損失 (負け)     :   -4.37%
-  プロフィットファクタ:     2.27
-  期待値              :    2.74%
-  総損益              :  3,154,901 円
-  総リターン          :    31.6%
-  最大ドローダウン    :    -3.2%
-  エグジット理由 (件数 / 勝率 / 平均損益 / 平均保有日数):
-    損切り  :  47件  勝率0.0%  平均-5.00%  保有7日
-    利確   :  25件  勝率100.0%  平均+15.00%  保有12日
-    期間切れ:  43件  勝率76.7%  平均+4.08%  保有29日
-  ギャップ詳細分析 (5段階):
-    ②GD(-5%~-1%):  24件  勝率58.3%  平均損益+3.27%  平均Gap-2.89%
-    ③フラット(±1%):  34件  勝率41.2%  平均損益+0.82%  平均Gap-0.09%
-    ④GU(+1%~+5%):  34件  勝率52.9%  平均損益+3.34%  平均Gap+2.36%
-    ⑤大幅GU(>+5%):  23件  勝率52.2%  平均損益+4.15%  平均Gap+8.88%
-  月別分析 (★=決算集中月):
-       1月:   3件  勝率100.0%  平均+15.00%
-    ★ 2月:  35件  勝率40.0%  平均+1.21%
-       4月:   9件  勝率77.8%  平均+8.04%
-    ★ 5月:  37件  勝率51.3%  平均+2.18%
-       7月:   4件  勝率25.0%  平均-1.17%
-    ★ 8月:  10件  勝率80.0%  平均+6.78%
-       9月:   1件  勝率0.0%  平均-5.00%
-      10月:   4件  勝率50.0%  平均+2.99%
-    ★11月:  12件  勝率33.3%  平均+0.40%
-  規模別分析 (TOPIX分類):
-    TOPIX Core30        :   8件  勝率37.5%  平均+1.25%
-    TOPIX Large70       :  21件  勝率61.9%  平均+4.15%
-    TOPIX Mid400        :  86件  勝率48.8%  平均+2.54%
-==================================================
-
+05:30:12 [INFO] バックテスト期間: 2025-01-01 〜 2025-12-31
+05:30:12 [INFO] STEP1: クライアント初期化
+05:30:12 [INFO] STEP2: 上場銘柄取得
+05:30:12 [INFO] 上場銘柄情報をキャッシュから読み込み
+05:30:12 [INFO] 上場銘柄数: 4447
+05:30:12 [INFO] STEP3: 財務データ取得 (2024-01-01 〜 2025-12-31)
+05:30:12 [INFO] 財務データをキャッシュから読み込み
+05:30:13 [INFO] 財務データ件数: 20535
+05:30:13 [INFO] STEP4: 日足データ取得 (2025-01-01 〜 2025-12-31)
+05:30:13 [INFO] 日足データをキャッシュから読み込み
+05:30:19 [INFO] 日足データ件数: 1072501
+05:30:19 [INFO] STEP5: スクリーニング
+05:30:19 [INFO]   黒字転換補正: 224 件
+05:30:19 [INFO]   決算成長率 >= 20%: 1600 件
+05:30:19 [INFO]   ROE >= 12%: 1600 → 225 件
+05:30:19 [INFO]   時価総額カバー率: 99%（222/225件）
+05:30:19 [INFO]   時価総額 300億〜上限なし: 0 件
+05:30:21 [INFO]   始値カラム: AdjustmentOpen
+05:30:27 [INFO]   RSI14: 0 件に付与
+05:30:27 [INFO]   最終候補: 0 件
+05:30:27 [WARNING] 候補銘柄が見つかりませんでした。
 ===== PARAMETER SWEEP =====
-14:59:03 [INFO] パラメータスイープ期間: 2025-01-01 〜 2025-12-31
-14:59:03 [INFO] 上場銘柄情報をキャッシュから読み込み
-14:59:03 [INFO] 財務データをキャッシュから読み込み
-14:59:04 [INFO] 日足データをキャッシュから読み込み
-14:59:10 [INFO] ベーススクリーニング（成長率 >= 10%）
-14:59:10 [INFO]   黒字転換補正: 790 件
-14:59:10 [INFO]   決算成長率 >= 10%: 7325 件
-14:59:10 [INFO]   Code形式 listed='13010', passed='13010'
-14:59:10 [INFO]   ScaleCat値分布: {'-': 3974, 'TOPIX Small 2': 1197, 'TOPIX Small 1': 888, 'TOPIX Mid400': 678, None: 444, 'TOPIX Large70': 107, 'TOPIX Core30': 37}
-14:59:10 [INFO]   ScaleCat Mid400+Large70(['TOPIX Mid400', 'TOPIX Large70']): 7325 → 785 件
-14:59:12 [INFO]   始値カラム: AdjustmentOpen
-14:59:12 [INFO]   大幅GDフィルタ(gap>=-5%): 785 → 724 件
-14:59:18 [INFO]   RSI14: 714 件に付与
-14:59:18 [INFO]   最終候補: 724 件
-14:59:19 [INFO] ベース候補数: 724
-14:59:19 [INFO] パラメータスイープ: 144 通り
-14:59:20 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:20 [INFO] バックテスト完了: 724 トレード
-14:59:20 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:21 [INFO] バックテスト完了: 519 トレード
-14:59:21 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:21 [INFO] バックテスト完了: 351 トレード
-14:59:21 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:21 [INFO] バックテスト完了: 214 トレード
-14:59:21 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:22 [INFO] バックテスト完了: 724 トレード
-14:59:22 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:22 [INFO] バックテスト完了: 519 トレード
-14:59:22 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:22 [INFO] バックテスト完了: 351 トレード
-14:59:22 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:23 [INFO] バックテスト完了: 214 トレード
-14:59:23 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:23 [INFO] バックテスト完了: 724 トレード
-14:59:23 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:24 [INFO] バックテスト完了: 519 トレード
-14:59:24 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:24 [INFO] バックテスト完了: 351 トレード
-14:59:24 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:24 [INFO] バックテスト完了: 214 トレード
-14:59:24 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:25 [INFO] バックテスト完了: 724 トレード
-14:59:25 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:25 [INFO] バックテスト完了: 519 トレード
-14:59:25 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:26 [INFO] バックテスト完了: 351 トレード
-14:59:26 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:26 [INFO] バックテスト完了: 214 トレード
-14:59:26 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:26 [INFO] バックテスト完了: 724 トレード
-14:59:26 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:27 [INFO] バックテスト完了: 519 トレード
-14:59:27 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:27 [INFO] バックテスト完了: 351 トレード
-14:59:27 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:27 [INFO] バックテスト完了: 214 トレード
-14:59:27 [INFO]   スイープ進捗: 20/144
-14:59:27 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:28 [INFO] バックテスト完了: 724 トレード
-14:59:28 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:29 [INFO] バックテスト完了: 519 トレード
-14:59:29 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:29 [INFO] バックテスト完了: 351 トレード
-14:59:29 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:29 [INFO] バックテスト完了: 214 トレード
-14:59:29 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:30 [INFO] バックテスト完了: 724 トレード
-14:59:30 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:30 [INFO] バックテスト完了: 519 トレード
-14:59:30 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:30 [INFO] バックテスト完了: 351 トレード
-14:59:30 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:31 [INFO] バックテスト完了: 214 トレード
-14:59:31 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:31 [INFO] バックテスト完了: 724 トレード
-14:59:31 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:32 [INFO] バックテスト完了: 519 トレード
-14:59:32 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:32 [INFO] バックテスト完了: 351 トレード
-14:59:32 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:32 [INFO] バックテスト完了: 214 トレード
-14:59:32 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:33 [INFO] バックテスト完了: 724 トレード
-14:59:33 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:34 [INFO] バックテスト完了: 519 トレード
-14:59:34 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:34 [INFO] バックテスト完了: 351 トレード
-14:59:34 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:34 [INFO] バックテスト完了: 214 トレード
-14:59:34 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:35 [INFO] バックテスト完了: 724 トレード
-14:59:35 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:35 [INFO] バックテスト完了: 519 トレード
-14:59:35 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:36 [INFO] バックテスト完了: 351 トレード
-14:59:36 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:36 [INFO] バックテスト完了: 214 トレード
-14:59:36 [INFO]   スイープ進捗: 40/144
-14:59:36 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:36 [INFO] バックテスト完了: 724 トレード
-14:59:36 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:37 [INFO] バックテスト完了: 519 トレード
-14:59:37 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:37 [INFO] バックテスト完了: 351 トレード
-14:59:37 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:37 [INFO] バックテスト完了: 214 トレード
-14:59:37 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:38 [INFO] バックテスト完了: 724 トレード
-14:59:38 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:39 [INFO] バックテスト完了: 519 トレード
-14:59:39 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:39 [INFO] バックテスト完了: 351 トレード
-14:59:39 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:39 [INFO] バックテスト完了: 214 トレード
-14:59:39 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:40 [INFO] バックテスト完了: 724 トレード
-14:59:40 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:40 [INFO] バックテスト完了: 519 トレード
-14:59:40 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:40 [INFO] バックテスト完了: 351 トレード
-14:59:40 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:41 [INFO] バックテスト完了: 214 トレード
-14:59:41 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:41 [INFO] バックテスト完了: 724 トレード
-14:59:41 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:42 [INFO] バックテスト完了: 519 トレード
-14:59:42 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:42 [INFO] バックテスト完了: 351 トレード
-14:59:42 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:42 [INFO] バックテスト完了: 214 トレード
-14:59:42 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:43 [INFO] バックテスト完了: 724 トレード
-14:59:43 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:43 [INFO] バックテスト完了: 519 トレード
-14:59:43 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:44 [INFO] バックテスト完了: 351 トレード
-14:59:44 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:44 [INFO] バックテスト完了: 214 トレード
-14:59:44 [INFO]   スイープ進捗: 60/144
-14:59:44 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:45 [INFO] バックテスト完了: 724 トレード
-14:59:45 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:45 [INFO] バックテスト完了: 519 トレード
-14:59:45 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:45 [INFO] バックテスト完了: 351 トレード
-14:59:45 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:46 [INFO] バックテスト完了: 214 トレード
-14:59:46 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:46 [INFO] バックテスト完了: 724 トレード
-14:59:46 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:47 [INFO] バックテスト完了: 519 トレード
-14:59:47 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:47 [INFO] バックテスト完了: 351 トレード
-14:59:47 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:47 [INFO] バックテスト完了: 214 トレード
-14:59:47 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:48 [INFO] バックテスト完了: 724 トレード
-14:59:48 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:49 [INFO] バックテスト完了: 519 トレード
-14:59:49 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:49 [INFO] バックテスト完了: 351 トレード
-14:59:49 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:49 [INFO] バックテスト完了: 214 トレード
-14:59:50 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:50 [INFO] バックテスト完了: 724 トレード
-14:59:50 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:51 [INFO] バックテスト完了: 519 トレード
-14:59:51 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:51 [INFO] バックテスト完了: 351 トレード
-14:59:51 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:51 [INFO] バックテスト完了: 214 トレード
-14:59:51 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:52 [INFO] バックテスト完了: 724 トレード
-14:59:52 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:52 [INFO] バックテスト完了: 519 トレード
-14:59:52 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:53 [INFO] バックテスト完了: 351 トレード
-14:59:53 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:53 [INFO] バックテスト完了: 214 トレード
-14:59:53 [INFO]   スイープ進捗: 80/144
-14:59:53 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:53 [INFO] バックテスト完了: 724 トレード
-14:59:53 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:54 [INFO] バックテスト完了: 519 トレード
-14:59:54 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:54 [INFO] バックテスト完了: 351 トレード
-14:59:54 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:54 [INFO] バックテスト完了: 214 トレード
-14:59:54 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:55 [INFO] バックテスト完了: 724 トレード
-14:59:55 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:56 [INFO] バックテスト完了: 519 トレード
-14:59:56 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:56 [INFO] バックテスト完了: 351 トレード
-14:59:56 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:56 [INFO] バックテスト完了: 214 トレード
-14:59:56 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:57 [INFO] バックテスト完了: 724 トレード
-14:59:57 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:57 [INFO] バックテスト完了: 519 トレード
-14:59:57 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:58 [INFO] バックテスト完了: 351 トレード
-14:59:58 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-14:59:58 [INFO] バックテスト完了: 214 トレード
-14:59:58 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-14:59:59 [INFO] バックテスト完了: 724 トレード
-14:59:59 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-14:59:59 [INFO] バックテスト完了: 519 トレード
-14:59:59 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-14:59:59 [INFO] バックテスト完了: 351 トレード
-15:00:00 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-15:00:00 [INFO] バックテスト完了: 214 トレード
-15:00:00 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-15:00:00 [INFO] バックテスト完了: 724 トレード
-15:00:00 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:01 [INFO] バックテスト完了: 519 トレード
-15:00:01 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-15:00:01 [INFO] バックテスト完了: 351 トレード
-15:00:01 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-15:00:01 [INFO] バックテスト完了: 214 トレード
-15:00:01 [INFO]   スイープ進捗: 100/144
-15:00:01 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-15:00:02 [INFO] バックテスト完了: 724 トレード
-15:00:02 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:03 [INFO] バックテスト完了: 519 トレード
-15:00:03 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-15:00:03 [INFO] バックテスト完了: 351 トレード
-15:00:03 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-15:00:03 [INFO] バックテスト完了: 214 トレード
-15:00:03 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-15:00:04 [INFO] バックテスト完了: 724 トレード
-15:00:04 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:05 [INFO] バックテスト完了: 519 トレード
-15:00:05 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-15:00:05 [INFO] バックテスト完了: 351 トレード
-15:00:05 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-15:00:05 [INFO] バックテスト完了: 214 トレード
-15:00:06 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-15:00:06 [INFO] バックテスト完了: 724 トレード
-15:00:06 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:07 [INFO] バックテスト完了: 519 トレード
-15:00:07 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-15:00:07 [INFO] バックテスト完了: 351 トレード
-15:00:07 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-15:00:07 [INFO] バックテスト完了: 214 トレード
-15:00:07 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-15:00:08 [INFO] バックテスト完了: 724 トレード
-15:00:08 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:08 [INFO] バックテスト完了: 519 トレード
-15:00:08 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-15:00:09 [INFO] バックテスト完了: 351 トレード
-15:00:09 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-15:00:09 [INFO] バックテスト完了: 214 トレード
-15:00:09 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-15:00:10 [INFO] バックテスト完了: 724 トレード
-15:00:10 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:10 [INFO] バックテスト完了: 519 トレード
-15:00:10 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-15:00:10 [INFO] バックテスト完了: 351 トレード
-15:00:10 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-15:00:11 [INFO] バックテスト完了: 214 トレード
-15:00:11 [INFO]   スイープ進捗: 120/144
-15:00:11 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-15:00:11 [INFO] バックテスト完了: 724 トレード
-15:00:11 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:12 [INFO] バックテスト完了: 519 トレード
-15:00:12 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-15:00:12 [INFO] バックテスト完了: 351 トレード
-15:00:12 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-15:00:12 [INFO] バックテスト完了: 214 トレード
-15:00:12 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-15:00:13 [INFO] バックテスト完了: 724 トレード
-15:00:13 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:13 [INFO] バックテスト完了: 519 トレード
-15:00:13 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-15:00:14 [INFO] バックテスト完了: 351 トレード
-15:00:14 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-15:00:14 [INFO] バックテスト完了: 214 トレード
-15:00:14 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-15:00:15 [INFO] バックテスト完了: 724 トレード
-15:00:15 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:15 [INFO] バックテスト完了: 519 トレード
-15:00:15 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-15:00:16 [INFO] バックテスト完了: 351 トレード
-15:00:16 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-15:00:16 [INFO] バックテスト完了: 214 トレード
-15:00:16 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-15:00:17 [INFO] バックテスト完了: 724 トレード
-15:00:17 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:17 [INFO] バックテスト完了: 519 トレード
-15:00:17 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-15:00:18 [INFO] バックテスト完了: 351 トレード
-15:00:18 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-15:00:18 [INFO] バックテスト完了: 214 トレード
-15:00:18 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-15:00:19 [INFO] バックテスト完了: 724 トレード
-15:00:19 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:19 [INFO] バックテスト完了: 519 トレード
-15:00:19 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-15:00:19 [INFO] バックテスト完了: 351 トレード
-15:00:19 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-15:00:20 [INFO] バックテスト完了: 214 トレード
-15:00:20 [INFO]   スイープ進捗: 140/144
-15:00:20 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-15:00:21 [INFO] バックテスト完了: 724 トレード
-15:00:21 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:21 [INFO] バックテスト完了: 519 トレード
-15:00:21 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-15:00:22 [INFO] バックテスト完了: 351 トレード
-15:00:22 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-15:00:22 [INFO] バックテスト完了: 214 トレード
-15:00:22 [INFO]   スイープ進捗: 144/144
-15:00:22 [INFO] スイープ結果を保存: /home/runner/work/stock-analysts/stock-analysts/results/sweep_results.csv
-15:00:22 [INFO] 完了。results/sweep_results.csv に保存しました。
-
-==========================================================================================
-  パラメータスイープ TOP 20  (PF 降順)
-==========================================================================================
-     TP   SL  MaxHold Growth  Trades WinRate     PF Expect  Return  MaxDD
-0   15%  -5%       20    50%     214   56.1%  2.395   2.8%   58.8%  -5.5%
-1   15%  -5%       20    30%     351   55.8%  2.286   2.5%   88.2%  -7.8%
-2   15%  -2%       20    50%     214   31.3%  2.233   1.7%   35.7%  -5.3%
-3   10%  -5%       20    30%     351   57.3%  2.232   2.3%   81.9%  -7.0%
-4   10%  -5%       20    50%     214   57.0%  2.214   2.3%   49.9%  -6.2%
-5   15%  -3%       20    50%     214   40.6%  2.197   2.1%   44.5%  -4.9%
-6   15%  -5%       20    20%     519   55.7%  2.143   2.2%  112.7%  -9.1%
-7   10%  -5%       20    20%     519   57.2%  2.127   2.1%  107.5%  -8.1%
-8    7%  -5%       20    20%     519   61.3%  2.061   1.8%   93.3%  -6.5%
-9   10%  -2%       20    50%     214   32.7%  2.044   1.4%   29.6%  -4.6%
-10  15%  -5%       20    10%     724   54.7%  2.038   2.0%  143.7%  -7.6%
-11   7%  -5%       20    30%     351   60.4%  2.019   1.8%   62.6%  -7.2%
-12  10%  -3%       20    50%     214   42.1%  2.017   1.7%   36.9%  -4.5%
-13  10%  -5%       20    10%     724   56.1%  2.011   1.9%  136.1%  -6.7%
-14   7%  -5%       20    10%     724   59.9%  1.992   1.7%  123.4%  -6.2%
-15  15%  -2%       20    30%     351   29.6%  1.975   1.4%   47.5%  -9.4%
-16  15%  -5%       10    50%     214   52.3%  1.970   1.8%   39.0%  -7.6%
-17  15%  -2%       10    50%     214   32.7%  1.957   1.3%   27.5%  -5.3%
-18   5%  -5%       20    20%     519   65.7%  1.950   1.5%   75.2%  -4.0%
-19  15%  -3%       10    50%     214   41.1%  1.943   1.6%   33.8%  -4.8%
-==========================================================================================
-
+05:30:28 [INFO] パラメータスイープ期間: 2025-01-01 〜 2025-12-31
+05:30:28 [INFO] 上場銘柄情報をキャッシュから読み込み
+05:30:28 [INFO] 財務データをキャッシュから読み込み
+05:30:29 [INFO] 日足データをキャッシュから読み込み
+05:30:34 [INFO] ベーススクリーニング（成長率 >= 10%）
+05:30:34 [INFO]   黒字転換補正: 224 件
+05:30:34 [INFO]   決算成長率 >= 10%: 1959 件
+05:30:35 [INFO]   時価総額カバー率: 98%（1911/1959件）
+05:30:35 [INFO]   時価総額 300億〜3000億円: 0 件
+05:30:37 [INFO]   始値カラム: AdjustmentOpen
+05:30:42 [INFO]   RSI14: 0 件に付与
+05:30:42 [INFO]   最終候補: 0 件
+05:30:43 [WARNING] 候補銘柄が見つかりませんでした。
 ===== SCREENING SWEEP =====
-15:00:23 [INFO] スクリーニング条件スイープ期間: 2025-01-01 〜 2025-12-31
-15:00:23 [INFO] 上場銘柄情報をキャッシュから読み込み
-15:00:23 [INFO] 財務データをキャッシュから読み込み
-15:00:24 [INFO] 日足データをキャッシュから読み込み
-15:00:30 [INFO] ベーススクリーニング（成長率 >= 5%）
-15:00:30 [INFO]   黒字転換補正: 790 件
-15:00:30 [INFO]   決算成長率 >= 5%: 8141 件
-15:00:30 [INFO]   Code形式 listed='13010', passed='13010'
-15:00:30 [INFO]   ScaleCat値分布: {'-': 4304, 'TOPIX Small 2': 1344, 'TOPIX Small 1': 1027, 'TOPIX Mid400': 793, None: 499, 'TOPIX Large70': 130, 'TOPIX Core30': 44}
-15:00:30 [INFO]   ScaleCat Mid400+Large70(['TOPIX Mid400', 'TOPIX Large70']): 8141 → 923 件
-15:00:32 [INFO]   始値カラム: AdjustmentOpen
-15:00:33 [INFO]   大幅GDフィルタ(gap>=-5%): 923 → 855 件
-15:00:39 [INFO]   RSI14: 844 件に付与
-15:00:39 [INFO]   最終候補: 855 件
-15:00:39 [INFO] 全候補数: 855
-15:00:39 [INFO] 利用可能な指標列: ['EarningsGrowth', 'SalesGrowth', 'OperatingMargin', 'ROE', 'EquityRatio', 'ForwardGuidance', 'CurPerType', 'S17Nm', 'RSI14', 'ScaleCat', 'PrevClose']
-15:00:40 [INFO] ベース候補数: 519
-15:00:40 [INFO] 次元1: 営業利益成長率
-15:00:40 [INFO] バックテスト開始: 724 候補 (entry_delay=0)
-15:00:41 [INFO] バックテスト完了: 724 トレード
-15:00:41 [INFO] バックテスト開始: 614 候補 (entry_delay=0)
-15:00:42 [INFO] バックテスト完了: 614 トレード
-15:00:42 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:42 [INFO] バックテスト完了: 519 トレード
-15:00:42 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-15:00:43 [INFO] バックテスト完了: 351 トレード
-15:00:43 [INFO] バックテスト開始: 214 候補 (entry_delay=0)
-15:00:43 [INFO] バックテスト完了: 214 トレード
-15:00:43 [INFO] 次元2: 売上高成長率
-15:00:43 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:44 [INFO] バックテスト完了: 519 トレード
-15:00:44 [INFO] バックテスト開始: 351 候補 (entry_delay=0)
-15:00:44 [INFO] バックテスト完了: 351 トレード
-15:00:44 [INFO] バックテスト開始: 222 候補 (entry_delay=0)
-15:00:44 [INFO] バックテスト完了: 222 トレード
-15:00:44 [INFO] バックテスト開始: 78 候補 (entry_delay=0)
-15:00:45 [INFO] バックテスト完了: 78 トレード
-15:00:45 [INFO] バックテスト開始: 30 候補 (entry_delay=0)
-15:00:45 [INFO] バックテスト完了: 30 トレード
-15:00:45 [INFO] 次元3: 営業利益率
-15:00:45 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:45 [INFO] バックテスト完了: 519 トレード
-15:00:45 [INFO] バックテスト開始: 489 候補 (entry_delay=0)
-15:00:46 [INFO] バックテスト完了: 489 トレード
-15:00:46 [INFO] バックテスト開始: 410 候補 (entry_delay=0)
-15:00:46 [INFO] バックテスト完了: 410 トレード
-15:00:47 [INFO] バックテスト開始: 312 候補 (entry_delay=0)
-15:00:47 [INFO] バックテスト完了: 312 トレード
-15:00:47 [INFO] バックテスト開始: 198 候補 (entry_delay=0)
-15:00:47 [INFO] バックテスト完了: 198 トレード
-15:00:47 [INFO] バックテスト開始: 141 候補 (entry_delay=0)
-15:00:47 [INFO] バックテスト完了: 141 トレード
-15:00:47 [INFO] 次元4: 自己資本比率
-15:00:47 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:48 [INFO] バックテスト完了: 519 トレード
-15:00:48 [INFO] 次元5: ROE
-15:00:48 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:49 [INFO] バックテスト完了: 519 トレード
-15:00:49 [INFO] バックテスト開始: 192 候補 (entry_delay=0)
-15:00:49 [INFO] バックテスト完了: 192 トレード
-15:00:49 [INFO] バックテスト開始: 107 候補 (entry_delay=0)
-15:00:49 [INFO] バックテスト完了: 107 トレード
-15:00:49 [INFO] バックテスト開始: 63 候補 (entry_delay=0)
-15:00:49 [INFO] バックテスト完了: 63 トレード
-15:00:49 [INFO] バックテスト開始: 31 候補 (entry_delay=0)
-15:00:49 [INFO] バックテスト完了: 31 トレード
-15:00:49 [INFO] 次元6: 来期予想増益率
-15:00:49 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:50 [INFO] バックテスト完了: 519 トレード
-15:00:50 [INFO] バックテスト開始: 75 候補 (entry_delay=0)
-15:00:50 [INFO] バックテスト完了: 75 トレード
-15:00:50 [INFO] バックテスト開始: 50 候補 (entry_delay=0)
-15:00:50 [INFO] バックテスト完了: 50 トレード
-15:00:50 [INFO] バックテスト開始: 32 候補 (entry_delay=0)
-15:00:50 [INFO] バックテスト完了: 32 トレード
-15:00:50 [INFO] バックテスト開始: 18 候補 (entry_delay=0)
-15:00:50 [INFO] バックテスト完了: 18 トレード
-15:00:50 [INFO] 次元7: 決算種別 ['1Q', '2Q', '3Q', 'FY']
-15:00:50 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:51 [INFO] バックテスト完了: 519 トレード
-15:00:51 [INFO] バックテスト開始: 136 候補 (entry_delay=0)
-15:00:51 [INFO] バックテスト完了: 136 トレード
-15:00:51 [INFO] バックテスト開始: 106 候補 (entry_delay=0)
-15:00:51 [INFO] バックテスト完了: 106 トレード
-15:00:51 [INFO] バックテスト開始: 146 候補 (entry_delay=0)
-15:00:52 [INFO] バックテスト完了: 146 トレード
-15:00:52 [INFO] バックテスト開始: 131 候補 (entry_delay=0)
-15:00:52 [INFO] バックテスト完了: 131 トレード
-15:00:52 [INFO] 次元8: 業種別 (16業種)
-15:00:52 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:52 [INFO] バックテスト完了: 519 トレード
-15:00:53 [INFO] バックテスト開始: 16 候補 (entry_delay=0)
-15:00:53 [INFO] バックテスト完了: 16 トレード
-15:00:53 [INFO] バックテスト開始: 23 候補 (entry_delay=0)
-15:00:53 [INFO] バックテスト完了: 23 トレード
-15:00:53 [INFO] バックテスト開始: 11 候補 (entry_delay=0)
-15:00:53 [INFO] バックテスト完了: 11 トレード
-15:00:53 [INFO] バックテスト開始: 39 候補 (entry_delay=0)
-15:00:53 [INFO] バックテスト完了: 39 トレード
-15:00:53 [INFO] バックテスト開始: 80 候補 (entry_delay=0)
-15:00:53 [INFO] バックテスト完了: 80 トレード
-15:00:53 [INFO] バックテスト開始: 97 候補 (entry_delay=0)
-15:00:53 [INFO] バックテスト完了: 97 トレード
-15:00:53 [INFO] バックテスト開始: 35 候補 (entry_delay=0)
-15:00:53 [INFO] バックテスト完了: 35 トレード
-15:00:53 [INFO] バックテスト開始: 52 候補 (entry_delay=0)
-15:00:53 [INFO] バックテスト完了: 52 トレード
-15:00:53 [INFO] バックテスト開始: 12 候補 (entry_delay=0)
-15:00:53 [INFO] バックテスト完了: 12 トレード
-15:00:53 [INFO] バックテスト開始: 35 候補 (entry_delay=0)
-15:00:53 [INFO] バックテスト完了: 35 トレード
-15:00:53 [INFO] バックテスト開始: 13 候補 (entry_delay=0)
-15:00:53 [INFO] バックテスト完了: 13 トレード
-15:00:53 [INFO] バックテスト開始: 14 候補 (entry_delay=0)
-15:00:53 [INFO] バックテスト完了: 14 トレード
-15:00:53 [INFO] バックテスト開始: 72 候補 (entry_delay=0)
-15:00:53 [INFO] バックテスト完了: 72 トレード
-15:00:53 [INFO] バックテスト開始: 14 候補 (entry_delay=0)
-15:00:53 [INFO] バックテスト完了: 14 トレード
-15:00:53 [INFO] バックテスト開始: 5 候補 (entry_delay=0)
-15:00:53 [INFO] バックテスト完了: 5 トレード
-15:00:53 [INFO] 次元9: RSI(14日)
-15:00:53 [INFO] バックテスト開始: 519 候補 (entry_delay=0)
-15:00:54 [INFO] バックテスト完了: 519 トレード
-15:00:54 [INFO] バックテスト開始: 57 候補 (entry_delay=0)
-15:00:54 [INFO] バックテスト完了: 57 トレード
-15:00:54 [INFO] バックテスト開始: 161 候補 (entry_delay=0)
-15:00:54 [INFO] バックテスト完了: 161 トレード
-15:00:54 [INFO] バックテスト開始: 296 候補 (entry_delay=0)
-15:00:55 [INFO] バックテスト完了: 296 トレード
-15:00:55 [INFO] バックテスト開始: 427 候補 (entry_delay=0)
-15:00:55 [INFO] バックテスト完了: 427 トレード
-15:00:55 [INFO] バックテスト開始: 350 候補 (entry_delay=0)
-15:00:56 [INFO] バックテスト完了: 350 トレード
-15:00:56 [INFO] バックテスト開始: 215 候補 (entry_delay=0)
-15:00:56 [INFO] バックテスト完了: 215 トレード
-15:00:56 [INFO] バックテスト開始: 84 候補 (entry_delay=0)
-15:00:56 [INFO] バックテスト完了: 84 トレード
-15:00:56 [INFO] スクリーニングスイープ結果を保存: /home/runner/work/stock-analysts/stock-analysts/results/screening_sweep_results.csv
-15:00:56 [INFO] 完了。results/screening_sweep_results.csv に保存しました。
-
-====================================================================================================
-  スクリーニング条件スイープ TOP 30  (PF降順, TP=15%/SL=-5%/Hold=20日固定)
-====================================================================================================
-           Category              Condition  Trades WinRate      PF Expect  Return  MaxDD
-0            Sector     EG>=20% & 業種=電気・ガス      14   85.7%  13.380  8.84%   12.4%  -0.5%
-1            Sector       EG>=20% & 業種=不動産      16   62.5%   5.988  3.66%    5.9%  -1.2%
-2            Sector  EG>=20% & 業種=金融（除く銀行）      13   84.6%   5.016  2.32%    3.0%  -0.5%
-3            Sector        EG>=20% & 業種=食品       5   80.0%   4.194  3.19%    1.6%  -0.5%
-4        PeriodType        EG>=20% & 種別=1Q     136   66.2%   3.787  3.90%   53.0%  -3.5%
-5          RSI_high      EG>=20% & RSI>=70      84   70.2%   3.696  3.94%   33.1%  -2.9%
-6            Sector   EG>=20% & 業種=自動車・輸送機      12   58.3%   3.476  3.72%    4.5%  -0.7%
-7            Sector     EG>=20% & 業種=運輸・物流      35   71.4%   3.200  2.73%    9.6%  -1.4%
-8               ROE     EG>=20% & ROE>=15%      63   55.6%   3.047  4.00%   25.2%  -1.6%
-9            Sector     EG>=20% & 業種=建設・資材      80   62.5%   2.907  2.71%   21.6%  -3.1%
-10         RSI_high      EG>=20% & RSI>=60     215   62.8%   2.806  2.98%   64.0%  -4.3%
-11           Sector        EG>=20% & 業種=機械      35   60.0%   2.799  3.60%   12.6%  -1.8%
-12           Sector     EG>=20% & 業種=商社・卸売      11   63.6%   2.560  2.84%    3.1%  -1.0%
-13         RSI_high      EG>=20% & RSI>=50     350   59.4%   2.467  2.58%   90.4%  -8.5%
-14   EarningsGrowth                EG>=50%     214   56.1%   2.395  2.75%   58.8%  -5.5%
-15              ROE     EG>=20% & ROE>=20%      31   48.4%   2.389  3.38%   10.5%  -4.0%
-16              ROE     EG>=20% & ROE>=12%     107   51.4%   2.364  2.86%   30.6%  -2.7%
-17   EarningsGrowth                EG>=30%     351   55.8%   2.286  2.51%   88.2%  -7.8%
-18  OperatingMargin      EG>=20% & OM>=15%     141   53.2%   2.273  2.72%   38.4%  -2.4%
-19  OperatingMargin      EG>=20% & OM>=12%     198   53.0%   2.234  2.54%   50.2%  -3.6%
-20      SalesGrowth      EG>=20% & SG>=20%      78   51.3%   2.211  2.76%   21.5%  -2.6%
-21  OperatingMargin       EG>=20% & OM>=8%     312   54.2%   2.162  2.29%   71.4%  -5.3%
-22  OperatingMargin       EG>=20% & OM>=3%     489   55.4%   2.155  2.19%  107.2%  -9.4%
-23  ForwardGuidance       EG>=20% (FG条件なし)     519   55.7%   2.143  2.17%  112.7%  -9.1%
-24      EquityRatio      EG>=20% (EqR条件なし)     519   55.7%   2.143  2.17%  112.7%  -9.1%
-25  OperatingMargin       EG>=20% (OM条件なし)     519   55.7%   2.143  2.17%  112.7%  -9.1%
-26      SalesGrowth       EG>=20% (SG条件なし)     519   55.7%   2.143  2.17%  112.7%  -9.1%
-27   EarningsGrowth                EG>=20%     519   55.7%   2.143  2.17%  112.7%  -9.1%
-28              ROE      EG>=20% (ROE条件なし)     519   55.7%   2.143  2.17%  112.7%  -9.1%
-29       PeriodType          EG>=20% (全種別)     519   55.7%   2.143  2.17%  112.7%  -9.1%
-====================================================================================================
-
-── カテゴリ別ベスト ──
-  EarningsGrowth     EG>=50%                                       PF=2.395  Return=58.8%  Trades=214
-  EquityRatio        EG>=20% (EqR条件なし)                             PF=2.143  Return=112.7%  Trades=519
-  ForwardGuidance    EG>=20% (FG条件なし)                              PF=2.143  Return=112.7%  Trades=519
-  OperatingMargin    EG>=20% & OM>=15%                             PF=2.273  Return=38.4%  Trades=141
-  PeriodType         EG>=20% & 種別=1Q                               PF=3.787  Return=53.0%  Trades=136
-  ROE                EG>=20% & ROE>=15%                            PF=3.047  Return=25.2%  Trades=63
-  RSI                EG>=20% (RSI条件なし)                             PF=2.143  Return=112.7%  Trades=519
-  RSI_high           EG>=20% & RSI>=70                             PF=3.696  Return=33.1%  Trades=84
-  RSI_low            EG>=20% & RSI<=70                             PF=1.918  Return=77.8%  Trades=427
-  SalesGrowth        EG>=20% & SG>=20%                             PF=2.211  Return=21.5%  Trades=78
-  Sector             EG>=20% & 業種=電気・ガス                            PF=13.380  Return=12.4%  Trades=14
-
+05:30:44 [INFO] スクリーニング条件スイープ期間: 2025-01-01 〜 2025-12-31
+05:30:44 [INFO] 上場銘柄情報をキャッシュから読み込み
+05:30:44 [INFO] 財務データをキャッシュから読み込み
+05:30:44 [INFO] 日足データをキャッシュから読み込み
+05:30:50 [INFO] ベーススクリーニング（成長率 >= 5%）
+05:30:50 [INFO]   黒字転換補正: 224 件
+05:30:50 [INFO]   決算成長率 >= 5%: 2162 件
+05:30:50 [INFO]   時価総額カバー率: 98%（2109/2162件）
+05:30:50 [INFO]   時価総額 300億〜3000億円: 0 件
+05:30:53 [INFO]   始値カラム: AdjustmentOpen
+05:30:58 [INFO]   RSI14: 0 件に付与
+05:30:58 [INFO]   最終候補: 0 件
+05:30:58 [WARNING] 候補が見つかりませんでした。
 ===== ENTRY TIMING ANALYSIS =====
-15:00:58 [INFO] エントリータイミング比較分析: 2025-01-01 〜 2025-12-31
-15:00:58 [INFO] 上場銘柄情報をキャッシュから読み込み
-15:00:58 [INFO] 財務データをキャッシュから読み込み
-15:00:59 [INFO] 日足データをキャッシュから読み込み
-15:01:04 [INFO]   黒字転換補正: 790 件
-15:01:04 [INFO]   決算成長率 >= 20%: 5935 件
-15:01:04 [INFO]   ROE >= 12%: 5935 → 1003 件
-15:01:04 [INFO]   Code形式 listed='13010', passed='137A0'
-15:01:04 [INFO]   ScaleCat値分布: {'-': 591, 'TOPIX Small 2': 129, 'TOPIX Small 1': 121, 'TOPIX Mid400': 96, None: 35, 'TOPIX Large70': 22, 'TOPIX Core30': 9}
-15:01:04 [INFO]   ScaleCat Mid400+Large70(['TOPIX Mid400', 'TOPIX Large70']): 1003 → 118 件
-15:01:06 [INFO]   始値カラム: AdjustmentOpen
-15:01:06 [INFO]   大幅GDフィルタ(gap>=-5%): 118 → 107 件
-15:01:12 [INFO]   RSI14: 106 件に付与
-15:01:12 [INFO]   最終候補: 107 件
-15:01:14 [INFO] 候補銘柄数: 107
-15:01:14 [INFO] バックテスト開始: 107 候補 (entry_delay=0)
-15:01:14 [INFO] バックテスト完了: 107 トレード
-15:01:14 [INFO] バックテスト開始: 107 候補 (entry_delay=1)
-15:01:14 [INFO] バックテスト完了: 107 トレード
-15:01:14 [INFO] 完了
-
-=================================================================
-  【比較】エントリータイミング: 決算翌日寄り vs 2日後寄り
-=================================================================
-
---- 決算翌日寄り (現行, Day+1) ---
-  トレード数   : 107
-  勝率         : 51.4%
-  PF           : 2.36
-  期待値       : +2.86%
-  総リターン   : +30.6%
-  最大DD       : -2.7%
-  平均利益     : +9.63%
-  平均損失     : -4.31%
-  エグジット内訳 (件数 / 勝率 / 平均損益 / 平均保有):
-    損切り:  42件  勝率0.0%  avg-5.00%  保有7日
-    利確  :  23件  勝率100.0%  avg+15.00%  保有12日
-    期間切れ:  42件  勝率76.2%  avg+4.06%  保有29日
-
---- 2日後寄り  (1日待ち, Day+2) ---
-  トレード数   : 107
-  勝率         : 43.0%
-  PF           : 1.38
-  期待値       : +1.01%
-  総リターン   : +10.8%
-  最大DD       : -7.1%
-  平均利益     : +8.48%
-  平均損失     : -4.63%
-  エグジット内訳 (件数 / 勝率 / 平均損益 / 平均保有):
-    損切り:  53件  勝率0.0%  avg-5.00%  保有8日
-    利確  :  17件  勝率100.0%  avg+15.00%  保有13日
-    期間切れ:  37件  勝率78.4%  avg+3.19%  保有29日
-
-=================================================================
+05:30:59 [INFO] エントリータイミング比較分析: 2025-01-01 〜 2025-12-31
+05:30:59 [INFO] 上場銘柄情報をキャッシュから読み込み
+05:30:59 [INFO] 財務データをキャッシュから読み込み
+05:31:00 [INFO] 日足データをキャッシュから読み込み
+05:31:06 [INFO]   黒字転換補正: 224 件
+05:31:06 [INFO]   決算成長率 >= 20%: 1600 件
+05:31:06 [INFO]   ROE >= 12%: 1600 → 225 件
+05:31:06 [INFO]   時価総額カバー率: 99%（222/225件）
+05:31:06 [INFO]   時価総額 300億〜3000億円: 0 件
+05:31:08 [INFO]   始値カラム: AdjustmentOpen
+05:31:14 [INFO]   RSI14: 0 件に付与
+05:31:14 [INFO]   最終候補: 0 件
+05:31:14 [WARNING] 候補銘柄なし
 ===== VOLUME SURGE BACKTEST =====
-15:01:15 [INFO] 出来高モメンタムバックテスト: 2025-01-01 〜 2025-12-31
-15:01:15 [INFO]   戦略パラメータ: TP=20%, SL=-7%, MaxHold=30日, 陽線≥3%
-15:01:15 [INFO] 上場銘柄情報をキャッシュから読み込み
-15:01:15 [INFO] 財務データをキャッシュから読み込み
-15:01:16 [INFO] 日足データをキャッシュから読み込み
-15:01:23 [INFO]   黒字転換補正: 790 件
-15:01:23 [INFO]   決算成長率 >= 20%: 5935 件
-15:01:23 [INFO]   ROE >= 12%: 5935 → 1003 件
-15:01:23 [INFO]   Code形式 listed='13010', passed='137A0'
-15:01:23 [INFO]   ScaleCat値分布: {'-': 591, 'TOPIX Small 2': 129, 'TOPIX Small 1': 121, 'TOPIX Mid400': 96, None: 35, 'TOPIX Large70': 22, 'TOPIX Core30': 9}
-15:01:23 [INFO]   ScaleCat Mid400+Large70(['TOPIX Mid400', 'TOPIX Large70']): 1003 → 118 件
-15:01:25 [INFO]   始値カラム: AdjustmentOpen
-15:01:25 [INFO]   大幅GDフィルタ(gap>=-5%): 118 → 107 件
-15:01:32 [INFO]   RSI14: 106 件に付与
-15:01:32 [INFO]   最終候補: 107 件
-15:01:32 [INFO] 決算候補: 107 件
-15:01:34 [INFO] 出来高急騰: 3倍以上 / require_up=True / price_change_min=3% → 623 件
-15:01:36 [INFO] 出来高急騰: 3倍以上 / require_up=True / price_change_min=0% → 976 件
-15:01:36 [INFO] バックテスト開始: 623 候補 (entry_delay=0)
-15:01:37 [INFO] バックテスト完了: 623 トレード
-15:01:37 [INFO] バックテスト開始: 976 候補 (entry_delay=0)
-15:01:39 [INFO] バックテスト完了: 976 トレード
-15:01:39 [INFO] バックテスト開始: 7 候補 (entry_delay=0)
-15:01:39 [INFO] バックテスト完了: 7 トレード
-15:01:41 [INFO] 出来高急騰: 5倍以上 / require_up=True / price_change_min=3% → 170 件
-15:01:43 [INFO] 出来高急騰: 5倍以上 / require_up=True / price_change_min=0% → 224 件
-15:01:43 [INFO] バックテスト開始: 170 候補 (entry_delay=0)
-15:01:43 [INFO] バックテスト完了: 170 トレード
-15:01:43 [INFO] バックテスト開始: 224 候補 (entry_delay=0)
-15:01:43 [INFO] バックテスト完了: 224 トレード
-15:01:43 [INFO] バックテスト開始: 6 候補 (entry_delay=0)
-15:01:43 [INFO] バックテスト完了: 6 トレード
-15:01:46 [INFO] 出来高急騰: 10倍以上 / require_up=True / price_change_min=3% → 14 件
-15:01:48 [INFO] 出来高急騰: 10倍以上 / require_up=True / price_change_min=0% → 19 件
-15:01:48 [INFO] バックテスト開始: 14 候補 (entry_delay=0)
-15:01:48 [INFO] バックテスト完了: 14 トレード
-15:01:48 [INFO] バックテスト開始: 19 候補 (entry_delay=0)
-15:01:48 [INFO] バックテスト完了: 19 トレード
-15:01:48 [INFO] バックテスト開始: 1 候補 (entry_delay=0)
-15:01:48 [INFO] バックテスト完了: 1 トレード
-15:01:48 [INFO] バックテスト開始: 107 候補 (entry_delay=0)
-15:01:48 [INFO] バックテスト完了: 107 トレード
-15:01:48 [INFO] 完了
+05:31:15 [INFO] 出来高モメンタムバックテスト: 2025-01-01 〜 2025-12-31
+05:31:15 [INFO]   戦略パラメータ: TP=20%, SL=-7%, MaxHold=30日, 陽線≥3%
+05:31:15 [INFO] 上場銘柄情報をキャッシュから読み込み
+05:31:15 [INFO] 財務データをキャッシュから読み込み
+05:31:15 [INFO] 日足データをキャッシュから読み込み
+05:31:22 [INFO]   黒字転換補正: 224 件
+05:31:22 [INFO]   決算成長率 >= 20%: 1600 件
+05:31:22 [INFO]   ROE >= 12%: 1600 → 225 件
+05:31:22 [INFO]   時価総額カバー率: 99%（222/225件）
+05:31:22 [INFO]   時価総額 300億〜3000億円: 0 件
+05:31:25 [INFO]   始値カラム: AdjustmentOpen
+05:31:30 [INFO]   RSI14: 0 件に付与
+05:31:30 [INFO]   最終候補: 0 件
+05:31:30 [INFO] 決算候補: 0 件
+05:31:33 [INFO] 出来高急騰: 3倍以上 / require_up=True / price_change_min=3% → 611 件
+05:31:35 [INFO] 出来高急騰: 3倍以上 / require_up=True / price_change_min=0% → 974 件
+05:31:35 [INFO] バックテスト開始: 611 候補 (entry_delay=0)
+05:31:36 [INFO] バックテスト完了: 611 トレード
+05:31:36 [INFO] バックテスト開始: 974 候補 (entry_delay=0)
+05:31:38 [INFO] バックテスト完了: 974 トレード
+05:31:40 [INFO] 出来高急騰: 5倍以上 / require_up=True / price_change_min=3% → 167 件
+05:31:42 [INFO] 出来高急騰: 5倍以上 / require_up=True / price_change_min=0% → 225 件
+05:31:42 [INFO] バックテスト開始: 167 候補 (entry_delay=0)
+05:31:43 [INFO] バックテスト完了: 167 トレード
+05:31:43 [INFO] バックテスト開始: 225 候補 (entry_delay=0)
+05:31:43 [INFO] バックテスト完了: 225 トレード
+05:31:45 [INFO] 出来高急騰: 10倍以上 / require_up=True / price_change_min=3% → 15 件
+05:31:48 [INFO] 出来高急騰: 10倍以上 / require_up=True / price_change_min=0% → 20 件
+05:31:48 [INFO] バックテスト開始: 15 候補 (entry_delay=0)
+05:31:48 [INFO] バックテスト完了: 15 トレード
+05:31:48 [INFO] バックテスト開始: 20 候補 (entry_delay=0)
+05:31:48 [INFO] バックテスト完了: 20 トレード
+05:31:48 [INFO] 完了
 
 ======================================================================
   【出来高モメンタム戦略バックテスト】
@@ -883,141 +329,120 @@
 
 ▼ 出来高 3倍以上
 
-  出来高3倍＋陽線+3% (623件)
-    勝率 50.2%  PF 1.67  期待値 +1.95%
-    総リターン +121.7%  最大DD -26.1%
-    利確:65件 / 損切:226件 / 期間切:332件
+  出来高3倍＋陽線+3% (611件)
+    勝率 51.1%  PF 1.74  期待値 +2.11%
+    総リターン +128.7%  最大DD -25.3%
+    利確:65件 / 損切:215件 / 期間切:331件
 
-  出来高3倍（陽線のみ） (976件)
-    勝率 51.6%  PF 1.77  期待値 +2.15%
-    総リターン +209.4%  最大DD -40.1%
-    利確:92件 / 損切:344件 / 期間切:540件
+  出来高3倍（陽線のみ） (974件)
+    勝率 52.6%  PF 1.87  期待値 +2.36%
+    総リターン +229.5%  最大DD -37.9%
+    利確:95件 / 損切:332件 / 期間切:547件
 
-  出来高3倍＋陽線+3% AND 決算 (7件)
-    勝率 57.1%  PF 3.05  期待値 +4.86%
-    総リターン +3.4%  最大DD -0.9%
-    利確:1件 / 損切:2件 / 期間切:4件
+  出来高3倍＋陽線+3% AND 決算: 候補0件
 
 ▼ 出来高 5倍以上
 
-  出来高5倍＋陽線+3% (170件)
-    勝率 46.5%  PF 1.42  期待値 +1.32%
-    総リターン +22.5%  最大DD -7.7%
-    利確:14件 / 損切:64件 / 期間切:92件
+  出来高5倍＋陽線+3% (167件)
+    勝率 47.3%  PF 1.50  期待値 +1.53%
+    総リターン +25.6%  最大DD -7.6%
+    利確:15件 / 損切:61件 / 期間切:91件
 
-  出来高5倍（陽線のみ） (224件)
-    勝率 48.2%  PF 1.52  期待値 +1.55%
-    総リターン +34.7%  最大DD -9.5%
-    利確:18件 / 損切:81件 / 期間切:125件
+  出来高5倍（陽線のみ） (225件)
+    勝率 48.9%  PF 1.63  期待値 +1.81%
+    総リターン +40.7%  最大DD -9.5%
+    利確:20件 / 損切:78件 / 期間切:127件
 
-  出来高5倍＋陽線+3% AND 決算 (6件)
-    勝率 66.7%  PF 5.27  期待値 +6.83%
-    総リターン +4.1%  最大DD -0.9%
-    利確:1件 / 損切:1件 / 期間切:4件
+  出来高5倍＋陽線+3% AND 決算: 候補0件
 
 ▼ 出来高 10倍以上
 
-  出来高10倍＋陽線+3% (14件)
-    勝率 35.7%  PF 0.52  期待値 -1.84%
-    総リターン -2.6%  最大DD -3.8%
-    利確:0件 / 損切:6件 / 期間切:8件
+  出来高10倍＋陽線+3% (15件)
+    勝率 40.0%  PF 0.89  期待値 -0.38%
+    総リターン -0.6%  最大DD -2.6%
+    利確:1件 / 損切:6件 / 期間切:8件
 
-  出来高10倍（陽線のみ） (19件)
-    勝率 42.1%  PF 0.74  期待値 -0.92%
-    総リターン -1.8%  最大DD -3.8%
-    利確:0件 / 損切:8件 / 期間切:11件
+  出来高10倍（陽線のみ） (20件)
+    勝率 45.0%  PF 1.04  期待値 +0.13%
+    総リターン +0.2%  最大DD -2.4%
+    利確:1件 / 損切:8件 / 期間切:11件
 
-  出来高10倍＋陽線+3% AND 決算 (1件)
-    勝率 0.0%  PF 0.00  期待値 -7.00%
-    総リターン -0.7%  最大DD 0.0%
-    利確:0件 / 損切:1件 / 期間切:0件
+  出来高10倍＋陽線+3% AND 決算: 候補0件
 
 ======================================================================
   【参考: 現行決算戦略】 TP=15%  SL=-5%  最大20日
 ======================================================================
 
-  現行決算スクリーニング (107件)
-    勝率 51.4%  PF 2.36  期待値 +2.86%
-    総リターン +30.6%  最大DD -2.7%
-    利確:23件 / 損切:42件 / 期間切:42件
-
 ======================================================================
 
 ===== 直近30日スクリーニング確認 =====
-15:01:49 [INFO] 毎日スクリーニング: 2026-07-05 (遡及30日)
-15:01:49 [INFO] 上場銘柄情報をキャッシュから読み込み
-15:01:49 [INFO] 財務データ取得: 2024-07-05 〜 2026-07-05
-15:01:49 [INFO] J-Quants: 財務データを取得中 (2024-07-05 〜 2026-07-05)...
-15:01:49 [INFO]   fin_summary バルク: 26 ファイル
-15:01:50 [INFO]     バルクCSV列名: ['DiscDate', 'DiscTime', 'Code', 'DiscNo', 'DocType', 'CurPerType', 'CurPerSt', 'CurPerEn', 'CurFYSt', 'CurFYEn', 'NxtFYSt', 'NxtFYEn', 'Sales', 'OP', 'OdP', 'NP', 'EPS', 'DEPS', 'TA', 'Eq', 'EqAR', 'BPS', 'CFO', 'CFI', 'CFF', 'CashEq', 'Div1Q', 'Div2Q', 'Div3Q', 'DivFY', 'DivAnn', 'DivUnit', 'DivTotalAnn', 'PayoutRatioAnn', 'FDiv1Q', 'FDiv2Q', 'FDiv3Q', 'FDivFY', 'FDivAnn', 'FDivUnit', 'FDivTotalAnn', 'FPayoutRatioAnn', 'NxFDiv1Q', 'NxFDiv2Q', 'NxFDiv3Q', 'NxFDivFY', 'NxFDivAnn', 'NxFDivUnit', 'NxFPayoutRatioAnn', 'FSales2Q', 'FOP2Q', 'FOdP2Q', 'FNP2Q', 'FEPS2Q', 'NxFSales2Q', 'NxFOP2Q', 'NxFOdP2Q', 'NxFNp2Q', 'NxFEPS2Q', 'FSales', 'FOP', 'FOdP', 'FNP', 'FEPS', 'NxFSales', 'NxFOP', 'NxFOdP', 'NxFNp', 'NxFEPS', 'MatChgSub', 'SigChgInC', 'ChgByASRev', 'ChgNoASRev', 'ChgAcEst', 'RetroRst', 'ShOutFY', 'TrShFY', 'AvgSh', 'NCSales', 'NCOP', 'NCOdP', 'NCNP', 'NCEPS', 'NCTA', 'NCEq', 'NCEqAR', 'NCBPS', 'FNCSales2Q', 'FNCOP2Q', 'FNCOdP2Q', 'FNCNP2Q', 'FNCEPS2Q', 'NxFNCSales2Q', 'NxFNCOP2Q', 'NxFNCOdP2Q', 'NxFNCNP2Q', 'NxFNCEPS2Q', 'FNCSales', 'FNCOP', 'FNCOdP', 'FNCNP', 'FNCEPS', 'NxFNCSales', 'NxFNCOP', 'NxFNCOdP', 'NxFNCNP', 'NxFNCEPS']
-15:01:50 [INFO]     1/26: fins/summary/historical/2024/fins_summary_202408.csv.gz (2877件)
-15:01:51 [INFO]     2/26: fins/summary/historical/2024/fins_summary_202409.csv.gz (445件)
-15:01:52 [INFO]     3/26: fins/summary/historical/2024/fins_summary_202410.csv.gz (1323件)
-15:01:53 [INFO]     4/26: fins/summary/historical/2024/fins_summary_202411.csv.gz (3009件)
-15:01:54 [INFO]     5/26: fins/summary/historical/2024/fins_summary_202412.csv.gz (417件)
-15:01:55 [INFO]     6/26: fins/summary/historical/2025/fins_summary_202501.csv.gz (1176件)
-15:01:56 [INFO]     7/26: fins/summary/historical/2025/fins_summary_202502.csv.gz (3135件)
-15:01:57 [INFO]     8/26: fins/summary/historical/2025/fins_summary_202503.csv.gz (580件)
-15:01:58 [INFO]     9/26: fins/summary/historical/2025/fins_summary_202504.csv.gz (1119件)
-15:01:59 [INFO]     10/26: fins/summary/historical/2025/fins_summary_202505.csv.gz (3277件)
-15:02:01 [INFO]     11/26: fins/summary/historical/2025/fins_summary_202506.csv.gz (425件)
-15:02:02 [INFO]     12/26: fins/summary/historical/2025/fins_summary_202507.csv.gz (1246件)
-15:02:03 [INFO]     13/26: fins/summary/historical/2025/fins_summary_202508.csv.gz (2790件)
-15:02:04 [INFO]     14/26: fins/summary/historical/2025/fins_summary_202509.csv.gz (452件)
-15:02:05 [INFO]     15/26: fins/summary/historical/2025/fins_summary_202510.csv.gz (1372件)
-15:02:06 [INFO]     16/26: fins/summary/historical/2025/fins_summary_202511.csv.gz (2907件)
-15:02:07 [INFO]     17/26: fins/summary/historical/2025/fins_summary_202512.csv.gz (410件)
-15:02:08 [INFO]     18/26: fins/summary/historical/2026/fins_summary_202601.csv.gz (1097件)
-15:02:09 [INFO]     19/26: fins/summary/historical/2026/fins_summary_202602.csv.gz (3023件)
-15:02:10 [INFO]     20/26: fins/summary/historical/2026/fins_summary_202603.csv.gz (613件)
-15:02:11 [INFO]     21/26: fins/summary/historical/2026/fins_summary_202604.csv.gz (1087件)
-15:02:12 [INFO]     22/26: fins/summary/historical/2026/fins_summary_202605.csv.gz (3207件)
-15:02:13 [INFO]     23/26: fins/summary/historical/2026/fins_summary_202606.csv.gz (459件)
-15:02:14 [INFO]     24/26: fins/summary/live/fins_summary_20260701.csv.gz (15件)
-15:02:15 [INFO]     25/26: fins/summary/live/fins_summary_20260702.csv.gz (7件)
-15:02:16 [INFO]     26/26: fins/summary/live/fins_summary_20260703.csv.gz (17件)
-15:02:19 [INFO] 日足データ取得: 2026-04-06 〜 2026-07-05
-15:02:19 [INFO] J-Quants: 日足データを取得中 (2026-04-06 〜 2026-07-05)...
-15:02:19 [INFO]   eq_bars_daily バルク: 5 ファイル
-15:02:20 [INFO]     バルクCSV列名: ['Date', 'Code', 'O', 'H', 'L', 'C', 'UL', 'LL', 'Vo', 'Va', 'AdjFactor']
-15:02:20 [INFO]     1/5: equities/bars/daily/historical/2026/equities_bars_daily_202605.csv.gz (80067件)
-15:02:21 [INFO]     2/5: equities/bars/daily/historical/2026/equities_bars_daily_202606.csv.gz (97803件)
-15:02:22 [INFO]     3/5: equities/bars/daily/live/equities_bars_daily_20260701.csv.gz (4437件)
-15:02:24 [INFO]     4/5: equities/bars/daily/live/equities_bars_daily_20260702.csv.gz (4437件)
-15:02:25 [INFO]     5/5: equities/bars/daily/live/equities_bars_daily_20260703.csv.gz (4437件)
-15:02:29 [INFO]   黒字転換補正: 684 件
-15:02:29 [INFO] 開示全件CSV: /home/runner/work/stock-analysts/stock-analysts/results/daily_disclosed_2026-07-05.csv (312 件)
-15:02:29 [INFO]   黒字転換補正: 684 件
-15:02:29 [INFO]   決算成長率 >= 20%: 5500 件
-15:02:29 [INFO]   ROE >= 12%: 5500 → 1007 件
-15:02:29 [INFO]   Code形式 listed='13010', passed='135A0'
-15:02:29 [INFO]   ScaleCat値分布: {'-': 618, 'TOPIX Small 2': 143, 'TOPIX Small 1': 113, 'TOPIX Mid400': 76, None: 33, 'TOPIX Large70': 16, 'TOPIX Core30': 8}
-15:02:29 [INFO]   ScaleCat Mid400+Large70(['TOPIX Mid400', 'TOPIX Large70']): 1007 → 92 件
-15:02:29 [INFO]   始値カラム: AdjustmentOpen
-15:02:29 [INFO]   大幅GDフィルタ(gap>=-5%): 92 → 89 件
-15:02:34 [INFO]   RSI14: 3 件に付与
-15:02:34 [INFO]   最終候補: 89 件
-15:02:34 [INFO] 直近30日の候補: 2 件
-15:02:34 [INFO] 保存: /home/runner/work/stock-analysts/stock-analysts/results/daily_screen_2026-07-05.csv
-15:02:34 [WARNING] GMAIL_USER / GMAIL_APP_PASSWORD 未設定。メール送信をスキップ（結果はCSVに保存済み）。
-15:02:34 [INFO] THREADS_ACCESS_TOKEN 未設定。Threads投稿をスキップ。
-[株式スクリーニング 2026-07-05]
-直近30日の決算開示から 2件 が条件に合致しました。
+05:31:49 [INFO] 無料プランのためデータ基準日を 2026-09-10 に設定
+05:31:49 [INFO] 毎日スクリーニング: 2026-09-10 (遡及30日)
+05:31:49 [INFO] 上場銘柄情報をキャッシュから読み込み
+05:31:49 [INFO] 財務データ取得: 2024-09-10 〜 2026-09-10
+05:31:49 [INFO] J-Quants: 財務データを取得中 (2024-09-10 〜 2026-09-10)...
+05:31:49 [INFO] fin_summary: 無料プランのためバルクを使用しません
+05:31:49 [INFO]   fin_summary: 無料プランのため 2026-09-10 より後の 0 営業日を除外
+05:31:49 [INFO]   fin_summary 逐次取得: 523 営業日
+05:31:49 [WARNING]   fin_summary 2024-09-10 00:00:00: HTTPError スキップ
+05:32:03 [WARNING]   fin_summary 2024-09-11 00:00:00: HTTPError スキップ
+05:32:16 [WARNING]   fin_summary 2024-09-12 00:00:00: HTTPError スキップ
+05:32:30 [INFO]   fin_summary: 100/523
+05:32:31 [INFO]   fin_summary: 200/523
+05:32:33 [INFO]   fin_summary: 300/523
+05:45:14 [INFO]   fin_summary: 400/523
+06:07:27 [INFO]   fin_summary: 500/523
+06:12:47 [ERROR]   fin_summary: 取得失敗 3/523 営業日
+06:12:48 [ERROR] エラー: TypeError: 'values' is not ordered, please explicitly specify the categories order by passing in a categories argument.
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/numpy/_core/fromnumeric.py", line 54, in _wrapfunc
+    return bound(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'Timestamp' and 'int'
 
-◆ 19690  (FY / 06/12開示)
-  業種: 建設・資材  時価総額: -
-  営業利益成長: +47.3%  売上成長: +11.1%
-  営業利益率: 11.3%  ROE: 17.4%
-  RSI14: 52  来期予想: +4.7%
-  エントリー予定: 06/15寄付き  4,641円  前日比+1.3% ↑GU
+During handling of the above exception, another exception occurred:
 
-◆ 81360  (FY / 06/23開示)
-  業種: 商社・卸売  時価総額: -
-  営業利益成長: +50.3%  売上成長: +33.9%
-  営業利益率: 40.1%  ROE: 35.0%
-  RSI14: 60  来期予想: +15.0%
-  エントリー予定: 06/24寄付き  1,044円  前日比+11.2% ↑GU
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/arrays/categorical.py", line 481, in __init__
+    codes, categories = factorize(values, sort=True)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/algorithms.py", line 1015, in factorize
+    uniques, codes = safe_sort(
+                     ^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/algorithms.py", line 1759, in safe_sort
+    ordered = _sort_mixed(values)
+              ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/algorithms.py", line 1858, in _sort_mixed
+    num_argsort = np.argsort(values[num_pos])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/numpy/_core/fromnumeric.py", line 1213, in argsort
+    return _wrapfunc(
+           ^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/numpy/_core/fromnumeric.py", line 63, in _wrapfunc
+    return _wrapit(obj, method, *args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/numpy/_core/fromnumeric.py", line 43, in _wrapit
+    result = getattr(arr, method)(*args, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'Timestamp' and 'int'
 
-────────────────────────────────────────
-利確: +15%  損切り: -5%  最大保有: 20日
-※ 翌営業日始値でエントリー。価格未確定の場合は TBD。
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/stock-analysts/stock-analysts/main.py", line 568, in cmd_notify
+    stmt_df = load_statements(client, date_from=stmt_start, date_to=target_date)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/stock-analysts/stock-analysts/src/screener/screener.py", line 87, in load_statements
+    raw = client.get_statements(date_from=date_from, date_to=date_to)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/stock-analysts/stock-analysts/src/api/jquants_client.py", line 146, in get_statements
+    df.sort_values(dedup_keys + ["DisclosedDate"])
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/frame.py", line 9324, in sort_values
+    indexer = lexsort_indexer(
+              ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/sorting.py", line 385, in lexsort_indexer
+    cat = Categorical(k, ordered=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/arrays/categorical.py", line 487, in __init__
+    raise TypeError(
+TypeError: 'values' is not ordered, please explicitly specify the categories order by passing in a categories argument.
