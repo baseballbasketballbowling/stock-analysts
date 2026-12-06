@@ -143,6 +143,24 @@ class TestScreenCandidates:
         result = screen_candidates(stmt_df, quotes_df, listed_df)
         assert result.empty
 
+    def test_raises_when_market_cap_coverage_low(self):
+        stmt_df, quotes_df, listed_df = self._base_data()
+        # 3銘柄中1銘柄のみ時価総額あり → カバー率33%（50%未満）
+        extra = []
+        for code in ["2345", "3456"]:
+            extra.append({
+                "Code": code,
+                "DisclosedDate": "2024-02-14",
+                "FiscalPeriodEnd": "2023-12-31",
+                "TypeOfDocument": "Q4",
+                "OperatingProfit": 130,
+                "OperatingProfitPriorYear": 100,
+            })
+        stmt_df = pd.concat([stmt_df, make_stmt_df(extra)], ignore_index=True)
+        # 時価総額は 1234 のみ。他は quotes にも listed_info にも存在しない
+        with pytest.raises(ValueError, match="時価総額データ不足"):
+            screen_candidates(stmt_df, quotes_df, listed_df)
+
     def test_empty_stmt(self):
         _, quotes_df, listed_df = self._base_data()
         result = screen_candidates(pd.DataFrame(), quotes_df, listed_df)

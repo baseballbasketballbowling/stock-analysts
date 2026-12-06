@@ -28,6 +28,43 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+try:
+    from config.settings import FREE_PLAN, FREE_PLAN_DELAY_DAYS, FETCH_FAILURE_RATE_MAX
+except ImportError:
+    FREE_PLAN = True
+    FREE_PLAN_DELAY_DAYS = 87
+    FETCH_FAILURE_RATE_MAX = 0.05
+
+
+def effective_target_date(requested) -> str:
+    """基準日を決定する。無料プランで未指定なら、取得可能な最新営業日を返す。"""
+    if requested:
+        return requested
+    if FREE_PLAN:
+        import pandas as pd
+        d = pd.Timestamp.today().normalize() - pd.Timedelta(days=FREE_PLAN_DELAY_DAYS)
+        while d.weekday() >= 5:
+            d -= pd.Timedelta(days=1)
+        date_str = d.strftime("%Y-%m-%d")
+        logger.info(f"無料プランのためデータ基準日を {date_str} に設定")
+        return date_str
+    return datetime.today().strftime("%Y-%m-%d")
+
+
+def _check_fetch_failures(client) -> None:
+    """逐次取得の失敗率が上限を超えていたら異常終了する。"""
+    stats = getattr(client, "last_fetch_stats", None)
+    if not stats:
+        return
+    requested = stats.get("requested", 0)
+    failed = stats.get("failed", 0)
+    if requested > 0 and failed / requested > FETCH_FAILURE_RATE_MAX:
+        logger.error(
+            f"データ取得失敗率が上限超過: {stats.get('label')} {failed}/{requested} "
+            f"({failed / requested:.1%} > {FETCH_FAILURE_RATE_MAX:.0%})"
+        )
+        sys.exit(1)
+
 
 def cmd_backtest(args) -> None:
     import traceback as _tb
@@ -204,7 +241,7 @@ def cmd_screen(args) -> None:
         screen_candidates,
     )
 
-    target_date = args.date or datetime.today().strftime("%Y-%m-%d")
+    target_date = effective_target_date(args.date)
     start = str(int(target_date[:4]) - 2) + target_date[4:]  # 2年前から取得
 
     client = JQuantsClient()
@@ -248,6 +285,8 @@ def _build_notify_message(candidates, target_date: str, lookback_days: int, list
         f"{date_label}の決算開示から {n}件 が条件に合致しました。",
         "",
     ]
+    if FREE_PLAN:
+        lines.insert(1, "※無料プランの遅延データです（約12週遅れ）")
 
     for _, row in candidates.iterrows():
         code = str(row.get("Code", "????"))
@@ -429,7 +468,7 @@ def cmd_disclosure_post(args) -> None:
         logger.warning("THREADS_ACCESS_TOKEN 未設定。スキップ。")
         return
 
-    target_date = args.date or datetime.today().strftime("%Y-%m-%d")
+    target_date = effective_target_date(args.date)
     target_dt = pd.to_datetime(target_date)
     stmt_start = str(int(target_date[:4]) - 2) + target_date[4:]
     quotes_start = (target_dt - timedelta(days=90)).strftime("%Y-%m-%d")
@@ -440,7 +479,9 @@ def cmd_disclosure_post(args) -> None:
         client = JQuantsClient()
         listed_df = load_listed_info(client)
         stmt_df = load_statements(client, date_from=stmt_start, date_to=target_date)
+        _check_fetch_failures(client)
         quotes_df = load_daily_quotes(client, date_from=quotes_start, date_to=target_date)
+        _check_fetch_failures(client)
 
         if stmt_df.empty:
             logger.info("財務データなし。スキップ。")
@@ -509,7 +550,7 @@ def cmd_notify(args) -> None:
     gmail_user = os.environ.get("GMAIL_USER", "")
     app_password = os.environ.get("GMAIL_APP_PASSWORD", "")
     notify_to = os.environ.get("NOTIFY_TO") or gmail_user
-    target_date = args.date or datetime.today().strftime("%Y-%m-%d")
+    target_date = effective_target_date(args.date)
     lookback_days = args.lookback_days
     target_dt = pd.to_datetime(target_date)
 
@@ -525,11 +566,25 @@ def cmd_notify(args) -> None:
 
         logger.info(f"財務データ取得: {stmt_start} 〜 {target_date}")
         stmt_df = load_statements(client, date_from=stmt_start, date_to=target_date)
+        _check_fetch_failures(client)
 
         logger.info(f"日足データ取得: {quotes_start} 〜 {target_date}")
         quotes_df = load_daily_quotes(client, date_from=quotes_start, date_to=target_date)
+        _check_fetch_failures(client)
 
-        if stmt_df.empty or quotes_df.empty:
+        if stmt_df.empty:
+            logger.error("財務データが空です（取得失敗の可能性）。異常終了します。")
+            sys.exit(1)
+
+        _latest_disc = pd.to_datetime(stmt_df["DisclosedDate"]).max()
+        if pd.notna(_latest_disc) and (target_dt - _latest_disc).days >= 14:
+            logger.error(
+                f"財務データが古すぎます: 最新開示日 {_latest_disc.date()} "
+                f"(基準日 {target_date} より{(target_dt - _latest_disc).days}日前)。異常終了します。"
+            )
+            sys.exit(1)
+
+        if quotes_df.empty:
             logger.info("データが空です。終了。")
             return
 

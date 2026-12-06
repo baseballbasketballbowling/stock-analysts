@@ -21,6 +21,11 @@ from config.settings import (
     DATA_DIR,
 )
 
+try:
+    from config.settings import MARKET_CAP_COVERAGE_MIN
+except ImportError:
+    MARKET_CAP_COVERAGE_MIN = 0.5
+
 
 def _compute_rsi(close_series: pd.Series, period: int = 14) -> pd.Series:
     """終値SeriesからRSI（デフォルト14日）を計算する。"""
@@ -359,6 +364,13 @@ def screen_candidates(
             n_computed = int(pd.Series(cap_vals).notna().sum())
             if n_computed:
                 logger.info(f"  時価総額算出(株価×発行株数): {n_computed} 件補完")
+
+    if len(passed) > 0:
+        _n_cap = int(passed["MarketCapitalization"].notna().sum())
+        coverage = passed["MarketCapitalization"].notna().mean()
+        logger.info(f"  時価総額カバー率: {coverage:.0%}（{_n_cap}/{len(passed)}件）")
+        if coverage < MARKET_CAP_COVERAGE_MIN:
+            raise ValueError(f"時価総額データ不足: カバー率 {coverage:.0%}")
 
     has_cap = passed["MarketCapitalization"].notna().any()
     if has_cap:

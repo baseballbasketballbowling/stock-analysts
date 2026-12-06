@@ -20,7 +20,29 @@ import pandas as pd
 import jquantsapi
 from jquantsapi import BulkEndpoint
 
+try:
+    from config.settings import FREE_PLAN, FREE_PLAN_DELAY_DAYS, FREE_PLAN_MIN_INTERVAL_SEC
+except Exception:
+    FREE_PLAN = True
+    FREE_PLAN_DELAY_DAYS = 87
+    FREE_PLAN_MIN_INTERVAL_SEC = 13.0
+
+try:
+    from config.settings import DATA_DIR as _DATA_DIR
+except Exception:
+    from pathlib import Path as _Path
+    _DATA_DIR = _Path(__file__).resolve().parent.parent.parent / "data"
+
 logger = logging.getLogger(__name__)
+
+
+def _free_plan_frontier() -> pd.Timestamp:
+    """無料プランで取得可能な最新日（今日−遅延日数、土日は直前の金曜へ）。"""
+    d = pd.Timestamp.today().normalize() - pd.Timedelta(days=FREE_PLAN_DELAY_DAYS)
+    while d.weekday() >= 5:
+        d -= pd.Timedelta(days=1)
+    return d
+
 
 _FIN_RENAME = {
     "DiscDate": "DisclosedDate",
@@ -57,6 +79,7 @@ _BACKOFF_INITIAL       = 60    # 429発生時の初期待機秒数
 class JQuantsClient:
     def __init__(self):
         self._cli = jquantsapi.ClientV2()
+        self.last_fetch_stats = None
 
     def get_listed_info(self) -> list[dict]:
         df = self._cli.get_eq_master()
@@ -151,6 +174,9 @@ class JQuantsClient:
         date_col_out: Optional[str] = None,
     ) -> pd.DataFrame:
         """バルクAPIを試行、失敗時は逐次フェッチにフォールバックする。"""
+        if FREE_PLAN:
+            logger.info(f"{label}: 無料プランのためバルクを使用しません")
+            return self._fetch_sequential(seq_fetch_fn, date_from, date_to, rename_map, label)
         try:
             df = self._fetch_bulk(
                 bulk_endpoint, date_from, date_to, rename_map,
@@ -291,20 +317,57 @@ class JQuantsClient:
     ) -> pd.DataFrame:
         """営業日ごとに逐次取得。429発生時は60秒バックオフ後リトライ。"""
         dates = pd.bdate_range(date_from, date_to)
+        if FREE_PLAN:
+            frontier = _free_plan_frontier()
+            before = len(dates)
+            dates = dates[dates <= frontier]
+            logger.info(
+                f"  {label}: 無料プランのため {frontier.date()} より後の "
+                f"{before - len(dates)} 営業日を除外"
+            )
         total = len(dates)
         logger.info(f"  {label} 逐次取得: {total} 営業日")
 
+        interval = FREE_PLAN_MIN_INTERVAL_SEC if FREE_PLAN else _SEQ_REQUEST_INTERVAL
+        cache_dir = _DATA_DIR / "seq_cache" / label
+
         results = []
-        backoff = _BACKOFF_INITIAL
+        failed = 0
 
         for i, date in enumerate(dates, 1):
             if i % 100 == 0:
                 logger.info(f"  {label}: {i}/{total}")
 
-            df = self._fetch_one_with_backoff(fetch_fn, date, label)
+            cache_path = cache_dir / f"{pd.Timestamp(date).strftime('%Y%m%d')}.json"
+            df = None
+            cached = False
+            try:
+                if cache_path.exists():
+                    df = pd.read_json(cache_path, orient="records", dtype=False)
+                    cached = True
+            except Exception as e:
+                logger.warning(f"  {label} {date}: キャッシュ読込失敗({e})")
+                df = None
+                cached = False
+
+            if not cached:
+                df = self._fetch_one_with_backoff(fetch_fn, date, label)
+                if df is None:
+                    failed += 1
+                else:
+                    try:
+                        cache_dir.mkdir(parents=True, exist_ok=True)
+                        df.to_json(cache_path, orient="records", force_ascii=False)
+                    except Exception as e:
+                        logger.warning(f"  {label} {date}: キャッシュ書込失敗({e})")
+                time.sleep(interval)
+
             if df is not None and not df.empty:
                 results.append(df)
-            time.sleep(_SEQ_REQUEST_INTERVAL)
+
+        self.last_fetch_stats = {"label": label, "requested": total, "failed": failed}
+        if failed > 0:
+            logger.error(f"  {label}: 取得失敗 {failed}/{total} 営業日")
 
         if not results:
             return pd.DataFrame()

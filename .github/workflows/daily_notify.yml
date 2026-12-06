@@ -38,6 +38,14 @@ jobs:
       - name: ライブラリをインストール
         run: pip install -r requirements.txt
 
+      - name: J-Quants取得キャッシュ
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: jquants-data-${{ github.run_id }}
+          restore-keys: |
+            jquants-data-
+
       - name: ポジション管理 & 今日の注文プランをThreadsに投稿（朝）
         env:
           JQUANTS_API_KEY: ${{ secrets.JQUANTS_API_KEY }}
@@ -93,6 +101,14 @@ jobs:
       - name: ライブラリをインストール
         run: pip install -r requirements.txt
 
+      - name: J-Quants取得キャッシュ
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: jquants-data-${{ github.run_id }}
+          restore-keys: |
+            jquants-data-
+
       - name: 本日の開示銘柄一覧をThreadsに投稿
         env:
           JQUANTS_API_KEY: ${{ secrets.JQUANTS_API_KEY }}
@@ -146,6 +162,14 @@ jobs:
 
       - name: ライブラリをインストール
         run: pip install -r requirements.txt
+
+      - name: J-Quants取得キャッシュ
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: jquants-data-${{ github.run_id }}
+          restore-keys: |
+            jquants-data-
 
       - name: 毎日スクリーニング & メール通知 & Threads投稿
         env:
